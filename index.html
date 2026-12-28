@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>mysportslife</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100b2e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="mysportslife">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f3f1fa;--line:#e2deef;--ink:#1b1340;--mute:#645d85;--track:#ebe8f5;--act:#4a2be0;--bad:#c4123f;--badbg:#ffe6ec}
+@media(prefers-color-scheme:dark){:root{--bg:#100b2e;--soft:#1c1545;--line:#30275f;--ink:#f6f3ff;--mute:#b0a8d6;--track:#271e56;--act:#a896ff;--bad:#ff9db4;--badbg:#451433}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+main{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 104px)}
+h1{font-size:30px;line-height:1.1;font-weight:800;margin:0;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.2;font-weight:800;margin:30px 0 10px}
+h3{font-size:17px;font-weight:700;margin:0}
+p{margin:0}.mu{color:var(--mute)}.sm{font-size:14px;line-height:1.4}
+.brand{color:var(--mute);font-weight:700;font-size:15px;margin-bottom:2px}
+.sp{display:block;width:100%;max-width:430px;margin:6px auto 0;touch-action:manipulation}
+.sp text{font-family:inherit;fill:var(--mute);font-weight:700;font-size:13px;text-anchor:middle}
+.sp .big{fill:var(--ink);font-size:46px;font-weight:800}
+.go{display:grid;grid-template-columns:1fr 118px;align-items:center;gap:4px;width:100%;text-align:left;border:0;border-radius:26px;padding:18px 8px 18px 20px;background:#e3125a;color:#fff;margin-top:14px}
+.go h2{margin:0;font-size:25px}.go p{margin-top:3px;font-size:15px}.go .cta{display:inline-block;margin-top:12px;background:#fff;color:#b00a45;border-radius:99px;padding:9px 18px;font-weight:800}
+.go.done{background:#007a4d}.go.done .cta{color:#00603c}.go.soft{background:#5a35e6}.go.soft .cta{color:#4322c4}
+.fig{fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;width:100%;display:block}
+.fig .bk{opacity:.5}.fig .gr{stroke-width:2;opacity:.3}.fig circle{fill:currentColor;stroke:none}
+.li{list-style:none;margin:0;padding:0}
+.li>li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.li>li:last-child{border-bottom:0}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.gr1{flex:1;min-width:0;overflow-wrap:anywhere}
+.tm{flex:none;width:50px;font-weight:700;font-variant-numeric:tabular-nums}
+.warn{background:var(--badbg);color:var(--bad);border-radius:16px;padding:12px 14px;margin-top:14px;font-weight:600}
+.btn{min-height:44px;border:0;border-radius:99px;padding:0 18px;background:var(--act);color:#fff;font-weight:700}
+@media(prefers-color-scheme:dark){.btn{color:#150c3d}}
+.btn.q{background:var(--soft);color:var(--ink)}
+.tip .btn.q{background:var(--bg)}
+.btn.s{min-height:38px;padding:0 14px;font-size:14px}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px);display:flex;justify-content:center;z-index:5}
+.tabs button{flex:1;max-width:120px;min-height:52px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:700;display:grid;justify-items:center;align-content:center;gap:2px}
+.tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tabs [aria-current=page]{color:var(--act)}
+.wn{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.wn .btn{font-size:22px;min-width:46px;min-height:44px}.wn .btn:disabled{opacity:.35}
+.wk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
+.wk button{min-height:46px;border:0;border-radius:14px;background:var(--soft);font-weight:700}
+.wk button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ex{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-width:0 0 1px}
+.ex .fig{color:var(--c)}
+.blk{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px}
+.day{padding:16px 0;border-bottom:1px solid var(--line)}
+.day.td h3::after{content:" heute";color:var(--act)}
+.ev{display:flex;gap:10px;margin-top:8px;align-items:flex-start}
+.ev .dot{margin-top:5px}
+.tip{background:var(--soft);border-radius:18px;padding:12px 14px;margin-top:10px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,34px);gap:4px;align-items:center;font-size:13px;margin-top:6px}
+.mt>*{text-align:center}.mt .nm{text-align:left;font-weight:700;font-size:13px;line-height:1.15}
+.mt button{height:42px;border:0;border-radius:12px;font-weight:800;padding:0;font-variant-numeric:tabular-nums}
+.mt button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.q1{background:#ffd23f;color:#1b1340}.q2{background:#7fe3a1;color:#1b1340}.q3{background:#1fc3ff;color:#1b1340}.q0{background:var(--soft);color:var(--mute)}
+label{display:block;font-weight:700;margin-top:14px}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 12px;margin-top:5px;font-size:16px;font-weight:500}
+textarea{min-height:92px;resize:vertical}
+.g2{display:grid;align-items:end;grid-template-columns:1fr 1fr;gap:10px}.g2>*{min-width:0}
+.ck{display:flex;align-items:center;gap:10px;min-height:46px;margin-top:4px}.ck input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--act)}
+details{border-bottom:1px solid var(--line)}summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:17px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;color:var(--act);font-weight:500}details[open]>summary::after{content:"–"}
+details>div{padding-bottom:20px}
+ol{padding-left:22px;margin:8px 0}ol li{margin:7px 0}
+dialog{border:0;padding:20px 18px calc(env(safe-area-inset-bottom,0px) + 20px);width:100%;max-width:620px;margin:auto auto 0;max-height:90dvh;overflow:auto;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(16,11,46,.55)}
+.pk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.pk button{border:0;border-radius:16px;background:var(--soft);min-height:56px;font-weight:700;padding:8px 10px;text-align:left;display:flex;gap:9px;align-items:center}.pk .dot{margin:0}
+.pk [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--act)}
+#toast{width:max-content;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:99px;padding:10px 18px;font-weight:700;z-index:30;max-width:92vw;text-align:center}
+#toast:empty{display:none}
+/* Timer */
+#tm{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px calc(env(safe-area-inset-bottom,0px) + 16px);color:#1b1340;background:#ff8fb3;transition:background .35s;overflow:auto}
+#tm[hidden]{display:none}
+#tm .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#tm .x{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.45);color:inherit;font-size:22px;font-weight:800}
+#tm .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0}
+#tm .dial{position:relative;width:min(84vw,46dvh);aspect-ratio:1}
+#tm .dial>svg{position:absolute;inset:0;width:100%;height:100%}
+#tm .dial .in{position:absolute;inset:21%;display:grid;place-items:center;align-content:center}
+#tm .sec{font-size:min(25vw,13.5dvh);line-height:.95;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#tm .fw{height:16dvh;width:72vw;max-width:360px;margin-top:8px}#tm .fw .fig{height:100%}
+#tm h2{font-size:27px;margin:6px 0 4px}#tm .hint{max-width:36ch;font-size:16px;line-height:1.35}
+#tm .ct{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:12px}
+#tm .ct button{width:58px;height:58px;border-radius:50%;border:0;background:rgba(255,255,255,.45);display:grid;place-items:center;color:inherit}
+#tm .ct .pl{width:82px;height:82px;background:#1b1340;color:#fff}
+#tm .ct svg{width:28px;height:28px;fill:currentColor}
+#tm .pr{display:flex;gap:3px;margin-top:14px}#tm .pr i{flex:1;height:6px;border-radius:3px;background:rgba(27,19,64,.2)}#tm .pr i.d{background:#1b1340}
+#tm .nx{text-align:center;font-weight:700;margin-top:10px;min-height:1.4em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" id="tabs" aria-label="Bereiche"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<section id="tm" hidden aria-label="Trainingstimer"></section>
+<script>
+/* Übungen. Figur: zwei Haltungen A/B. t=Rumpf, l/r=Beine [Ober-,Unterschenkel], a/b=Arme [Ober-,Unterarm], Winkel in Grad (0=rechts, 90=unten); c=Rückenkrümmung, an=fester Punkt, up=Absprung, x=Hüfte fest, al/ll=Arm-/Beinlänge verkürzt */
+const EX = {
+ /* aus dem Buch, Zyklus 1 (Beschreibungen in eigenen Worten) */
+ marsch:{n:'Marschieren auf der Stelle',h:'Locker marschieren, Arme mitschwingen, aufrecht bleiben.',e:'Knie weniger hoch',f:[{t:-90,l:[90,90],r:[35,100],a:[60,-10],b:[125,60],x:0},{t:-90,l:[90,90],r:[90,90],a:[92,40],b:[92,40],x:0},{t:-90,l:[35,100],r:[90,90],a:[125,60],b:[60,-10],x:0}]},
+ hipc:{n:'Hip Circles',h:'Vierfüßlerstand. Ein Bein anheben und aus der Hüfte große Kreise ziehen. Rumpf ruhig halten, dann Seite wechseln.',e:'Kleinere Kreise',s:1,f:[{t:-14,l:[90,180],r:[70,170],a:[90,90],b:[90,90],x:0},{t:-14,l:[90,180],r:[140,190],a:[90,90],b:[90,90],x:0},{t:-14,l:[90,180],r:[184,184],a:[90,90],b:[90,90],x:0}]},
+ twre:{n:'Twist and Reach',h:'Vierfüßlerstand. Eine Hand stützt, den anderen Arm nach oben aufdrehen und lang zur Decke strecken. Blick folgt der Hand.',e:'Hand am Hinterkopf',s:1,f:[{t:-14,l:[90,180],r:[90,180],a:[90,90],b:[90,90],x:0},{t:-24,l:[90,180],r:[90,180],a:[82,98],b:[-90,-90],x:0}]},
+ point:{n:'Pointers',h:'Vierfüßlerstand. Gegengleich Arm und Bein lang und hoch ausstrecken, Bauch fest. Seiten abwechseln.',e:'Nur das Bein strecken',f:[{t:-14,l:[90,180],r:[90,180],a:[90,90],b:[90,90],x:0},{t:-14,l:[90,180],r:[194,194],a:[90,90],b:[-32,-32],x:0}]},
+ plcr:{n:'Parallel Leg Crunch',h:'Rückenlage, Hüfte und Knie im rechten Winkel. Einatmend mit den Armen zur Decke hochrollen, ausatmend langsam ablegen, Arme über Kopf. Unterer Rücken bleibt am Boden.',e:'Nur Kopf und Schultern heben',pg:36,f:[{t:180,l:[-88,0],r:[-88,0],a:[-176,-178],b:[-172,-174],x:0},{t:216,l:[-80,4],r:[-80,4],a:[-90,-90],b:[-84,-84],x:0,hd:240}]},
+ star:{n:'Starfish Twist',h:'Liegestützposition, Füße hüftbreit. Fersen abrollen, einen Arm zur Decke in den Seitstütz öffnen, Hüfte ein- und ausdrehen, zurück in den Stütz. Seiten abwechseln.',e:'Unteres Knie ablegen',pg:37,f:[{t:-20,l:[160,160],r:[160,160],a:[90,90],b:[90,90],an:'l'},{t:-22,l:[159,159],r:[163,163],a:[88,90],b:[-90,-90],an:'l'}]},
+ stork:{n:'Stork Stance',h:'Kniestand, Arme seitlich als T. Ein Bein vorstellen, daraus in den Einbeinstand hochdrücken und das andere Knie heben. Denselben Weg zurück, dann Seite wechseln.',e:'Hand am Stuhl',pg:38,f:[{t:-90,l:[90,180],r:[90,180],a:[0,0],b:[180,180],x:0},{t:-90,l:[0,90],r:[95,178],a:[0,0],b:[180,180],x:0},{t:-90,l:[90,90],r:[-5,95],a:[0,0],b:[180,180],x:26}]},
+ plbr:{n:'Parallel Leg Bridge',h:'Rückenlage, Füße hüftbreit nah am Gesäß, Handflächen nach oben. Ausatmend die Hüfte hochschieben, Gesäß und Bauch fest, einatmend senken.',e:'Kleinerer Hub',pg:40,f:[{t:180,l:[-55,72],r:[-55,72],a:[8,2],b:[8,2],an:'l'},{t:150,l:[-6,88],r:[-6,88],a:[14,0],b:[14,0],an:'l'}]},
+ haul:{n:'Arm Haulers',h:'Bauchlage, Zehen aufgestellt, Gesäß fest, Brust am Boden. Arme von vorn in weitem Bogen seitlich bis neben die Hüfte führen und zurück, im Rhythmus des Atems.',e:'Hände zwischendurch ablegen',pg:42,f:[{t:-2,l:[178,178],r:[178,178],a:[-4,-4],b:[-10,-8],x:0},{t:-3,l:[178,178],r:[178,178],a:[70,70],b:[-80,-80],al:.4,x:0},{t:-3,l:[178,178],r:[178,178],a:[186,186],b:[192,190],x:0}]},
+ bosq:{n:'Bottom Squat',h:'Kniestand, Arme nach vorn. Ein Bein vorstellen, das andere nachziehen, bis du in der Kniebeuge bist. Hüfte tief lassen, Oberkörper aufrecht, dann zurück. Startbein wechseln.',e:'Zwischendurch aufrichten',pg:47,f:[{t:-90,l:[90,180],r:[90,180],a:[0,0],b:[4,4],x:0},{t:-88,l:[0,90],r:[95,178],a:[0,0],b:[4,4],x:0},{t:-62,l:[4,110],r:[10,114],a:[-2,-2],b:[2,2],x:9}]},
+ lowd:{n:'Low Drop',h:'Unterarmstütz. Zur Seite aufdrehen, im Seitstütz die Hüfte kurz Richtung Boden senken, wieder heben und zurückdrehen. Seiten abwechseln.',e:'Knie ablegen',pg:60,f:[{t:-8,l:[172,172],r:[172,172],a:[90,0],b:[90,0],an:'l'},{t:-13,l:[172,172],r:[174,174],a:[90,0],b:[-130,40],an:'l'},{t:-24,l:[179,179],r:[181,181],a:[90,0],b:[-130,40],an:'l'}]},
+ rdl:{n:'Streamline Romanian Dead Lift',h:'Schulterbreiter Stand, Arme lang über Kopf. Hüfte weit nach hinten schieben, Rücken gerade, nur bis zur Dehnung hinten im Oberschenkel. Aufrichten.',e:'Hände an die Hüften',pg:61,f:[{t:-90,l:[90,90],r:[90,90],a:[-86,-86],b:[-93,-93],an:'l'},{t:-4,l:[78,82],r:[78,82],a:[-6,-6],b:[-1,-1],an:'l'}]},
+ kick:{n:'Kickout',h:'Vierfüßlerstand, Knie angehoben. Zur Seite aufdrehen, eine Hand lösen und das Bein lang durchstrecken, dann zurück. Seiten abwechseln.',e:'Langsam und mit weniger Drehung',pg:55,f:[{t:-5,l:[75,165],r:[75,165],a:[90,90],b:[90,90],an:'h'},{t:-58,l:[-130,112],r:[176,176],a:[72,88],b:[165,-80],an:'h'}]},
+ hikn:{n:'High-Knee March',h:'Marschieren und die Knie hochziehen. Bei jedem Schritt lang über das Standbein strecken, Bauch fest, Arme im rechten Winkel mitnehmen.',e:'Knie weniger hoch',pg:63,f:[{t:-90,l:[90,90],r:[-6,95],a:[50,-50],b:[130,40],x:0},{t:-90,l:[90,90],r:[90,90],a:[92,40],b:[92,40],x:0},{t:-90,l:[-6,95],r:[90,90],a:[130,40],b:[50,-50],x:0}]},
+ blbr:{n:'Bent Leg Bridge',h:'Rückenlage, ein Fuß aufgestellt, das andere Bein gebeugt in der Luft. Hüfte über das Standbein hochdrücken und kontrolliert senken.',e:'Zweiten Fuß leicht aufsetzen',s:1,pg:64,f:[{t:180,l:[-55,72],r:[-118,-22],a:[8,2],b:[8,2],an:'l'},{t:150,l:[-6,88],r:[-92,-40],a:[14,0],b:[14,0],an:'l'}]},
+ ycuf:{n:'Y Cuff',h:'Bauchlage, Arme als Y nach vorn, Daumen hoch. Hände an den Achseln vorbei nach hinten führen, Handflächen drehen, auf demselben Weg zurück. Brust am Boden, Kinn leicht eingezogen.',e:'Hände zwischendurch ablegen',pg:65,f:[{t:-2,l:[178,178],r:[178,178],a:[-14,-12],b:[-22,-20],x:0},{t:-3,l:[178,178],r:[178,178],a:[192,20],b:[200,0],x:0},{t:-3,l:[178,178],r:[178,178],a:[187,187],b:[194,192],x:0}]},
+ hkic:{n:'High Kick',h:'Wie der Kickout, danach dasselbe Bein gestreckt nach hinten oben kicken. Standbein durchstrecken, Ferse zum Boden, Hüfte hoch. Seiten abwechseln.',e:'Bein weniger hoch',pg:71,f:[{t:-5,l:[75,165],r:[75,165],a:[90,90],b:[90,90],an:'h'},{t:-58,l:[-130,112],r:[176,176],a:[72,88],b:[165,-80],an:'h'},{t:-5,l:[75,165],r:[110,190],a:[90,90],b:[90,90],an:'h'},{t:38,l:[112,112],r:[222,222],a:[42,42],b:[42,42],an:'h'}]},
+ tarm:{n:'T-Arm Squat',h:'Schulterbreiter Stand, Arme seitlich als T. Tief in die Kniebeuge, Brust aufrecht, Fersen am Boden, Arme bleiben oben.',e:'Bis zur Stuhlkante setzen',pg:72,f:[{t:-90,l:[90,90],r:[90,90],a:[0,0],b:[180,180],an:'l'},{t:-60,l:[4,112],r:[4,112],a:[0,0],b:[180,180],an:'l'}]},
+ blcr:{n:'Bent Leg Crunch',h:'Wie der Parallel Leg Crunch. Beim Ablegen ein Bein senken und leicht nach außen strecken, beim Hochrollen wieder anwinkeln. Beine abwechseln, Zehen angezogen.',e:'Bein weniger tief senken',pg:73,f:[{t:216,l:[-80,4],r:[-80,4],a:[-90,-90],b:[-84,-84],x:0,hd:240},{t:180,l:[-88,0],r:[-10,-10],a:[-176,-178],b:[-172,-174],x:0}]},
+ afra:{n:'Spiderman A-Frames',h:'Aus dem Stütz einen Fuß neben die Hand stellen. Vorderes Bein strecken und Zehen anziehen, zurück, dann den Unterarm Richtung Boden senken. Jede Position einen Atemzug halten.',e:'Hinteres Knie ablegen',s:1,pg:39,f:[{t:-18,l:[-8,88],r:[158,158],a:[90,90],b:[84,94],an:'l'},{t:28,l:[62,62],r:[130,130],a:[95,40],b:[100,48],an:'l'},{t:-18,l:[-8,88],r:[158,158],a:[90,90],b:[84,94],an:'l'},{t:2,l:[-8,88],r:[158,158],a:[90,10],b:[90,10],an:'l'}]},
+ sarm:{n:'Spiderman Arm Circles',h:'Tiefer Ausfallschritt, eine Hand stützt. Den anderen Arm von vorn über oben nach hinten in einem großen Kreis führen, Blick folgt der Hand.',e:'Hinteres Knie ablegen',s:1,pg:47,f:[{t:-18,l:[-8,88],r:[158,158],a:[90,90],b:[-4,-4],an:'l'},{t:-24,l:[-8,88],r:[158,158],a:[86,96],b:[-90,-90],an:'l'},{t:-18,l:[-8,88],r:[158,158],a:[90,90],b:[-165,60],an:'l'}]},
+ strad:{n:'Straddle Reach',h:'Im Sitz die gestreckten Beine grätschen, Zehen anziehen. Arme lang nach oben, dann mit einer Hand zum gegenüberliegenden Fuß greifen, die andere stützt hinten. Seiten abwechseln.',e:'Knie leicht beugen',pg:57,f:[{t:-90,l:[5,5],r:[175,175],a:[-84,-86],b:[-96,-94],x:0},{t:-38,l:[5,5],r:[175,175],a:[14,14],b:[140,100],x:0}]},
+ pige:{n:'Isometric Pigeon Stretch',h:'Vorderes Schienbein quer vor dem Körper, hinteres Bein lang. Vorderen Fuß 10 Sekunden in den Boden drücken, lösen und tiefer sinken. 8-mal, dann Seite wechseln.',e:'Kissen unter die Hüfte',s:1,len:160,pg:63,f:[{t:-52,l:[10,158],r:[174,178],a:[84,96],b:[78,90],x:0},{t:-44,l:[8,160],r:[176,178],a:[78,98],b:[72,92],x:0}]},
+ hrol:{n:'Hip Rolls',h:'Rückenlage, Arme als Y, Füße weiter als schulterbreit aufgestellt. Beide Knie langsam zu einer Seite sinken lassen, einige Atemzüge halten, dann zur anderen. Bauch bleibt fest.',e:'Kissen unter die Knie',pg:69,f:[{t:180,l:[-55,72],r:[-42,80],a:[-172,-174],b:[-164,-168],x:0},{t:180,l:[-12,50],r:[-26,58],a:[-172,-174],b:[-164,-168],ll:.85,x:0}]},
+ huefte:{n:'Hüftkreisen',h:'Auf einem Bein stehen, das andere Knie heben und groß nach außen kreisen. Rumpf bleibt ruhig.',e:'An der Wand festhalten',s:1,f:[{t:-90,l:[90,90],r:[-5,90],a:[120,60],b:[60,120],an:'l'},{t:-90,l:[90,90],r:[115,150],a:[120,60],b:[60,120],an:'l'}]},
+ dreh:{n:'Drehen und Strecken',h:'Breiter Stand. Oberkörper drehen, eine Hand zum Boden, die andere nach oben. Seiten abwechseln.',e:'Nur bis zum Knie greifen',f:[{t:-90,l:[72,72],r:[108,108],a:[0,0],b:[180,180]},{t:-25,l:[72,72],r:[108,108],a:[90,90],b:[-90,-90]}]},
+ hampel:{n:'Hampelmann',h:'Locker federn, Arme lang über den Kopf. Weich landen.',e:'Seitlich steigen statt springen',f:[{t:-90,l:[86,88],r:[94,92],a:[75,80],b:[105,100]},{t:-90,l:[65,68],r:[115,112],a:[-55,-75],b:[-125,-105],up:5}]},
+ katze:{n:'Katze und Kuh',h:'Vierfüßlerstand. Rücken langsam rund machen, dann sanft durchstrecken. Mit dem Atem bewegen.',e:'Kleinerer Bewegungsweg',f:[{t:-14,l:[90,180],r:[90,180],a:[90,90],b:[90,90],c:-11,hd:50},{t:-14,l:[90,180],r:[90,180],a:[90,90],b:[90,90],c:8,hd:-50}]},
+ welt:{n:'Ausfallschritt mit Aufdrehen',h:'Weiter Ausfallschritt, eine Hand am Boden. Den anderen Arm zur Decke drehen und nachschauen.',e:'Hinteres Knie ablegen',s:1,f:[{t:-18,l:[-8,88],r:[158,158],a:[90,90],b:[80,95],an:'l'},{t:-18,l:[-8,88],r:[158,158],a:[90,90],b:[-90,-90],an:'l'}]},
+ bruecke:{n:'Beckenheben',h:'Rückenlage, Füße nah am Gesäß. Becken heben, bis Knie, Hüfte und Schultern eine Linie bilden. Oben kurz halten.',e:'Kleinerer Hub',f:[{t:180,l:[-55,72],r:[-55,72],a:[0,0],b:[0,0],an:'l'},{t:150,l:[-6,88],r:[-6,88],a:[14,0],b:[14,0],an:'l'}]},
+ kaefer:{n:'Käfer',h:'Rückenlage, Knie über der Hüfte. Gegengleich Arm und Bein senken. Die Lendenwirbelsäule bleibt am Boden.',e:'Nur die Fersen antippen',f:[{t:180,l:[-90,0],r:[-90,0],a:[-90,-90],b:[-90,-90]},{t:180,l:[-90,0],r:[-10,-10],a:[-90,-90],b:[-168,-168]}]},
+ stuetz:{n:'Unterarmstütz mit Beinheben',h:'Ellenbogen unter den Schultern, Bauch fest. Abwechselnd ein Bein wenige Zentimeter heben.',e:'Knie ablegen',f:[{t:-8,l:[172,172],r:[172,172],a:[90,0],b:[90,0],an:'l'},{t:-8,l:[172,172],r:[188,188],a:[90,0],b:[90,0],an:'l'}]},
+ seite:{n:'Seitstütz mit Hüftheben',h:'Auf dem Unterarm stützen, Hüfte senken und wieder zur geraden Linie heben.',e:'Unteres Knie am Boden',s:1,f:[{t:-24,l:[178,178],r:[178,178],a:[90,0],b:[-90,-90],an:'l'},{t:-9,l:[171,171],r:[171,171],a:[90,0],b:[-90,-90],an:'l'}]},
+ hund:{n:'Vierfüßler diagonal',h:'Gegengleich Arm und Bein lang ausstrecken, zwei Sekunden halten. Hüfte bleibt waagerecht.',e:'Nur das Bein strecken',f:[{t:-14,l:[90,180],r:[90,180],a:[90,90],b:[90,90],an:'l'},{t:-14,l:[90,180],r:[182,182],a:[90,90],b:[-8,-8],an:'l'}]},
+ super:{n:'Schwimmer',h:'Bauchlage. Brust, Arme und Beine leicht heben, Blick zum Boden. Ruhig halten, dann senken.',e:'Nur den Oberkörper heben',f:[{t:0,l:[180,180],r:[180,180],a:[0,0],b:[0,0]},{t:-14,l:[190,190],r:[194,194],a:[-14,-14],b:[-22,-22]}]},
+ ypsilon:{n:'Y-Heben',h:'Bauchlage, Arme schräg nach vorn, Daumen nach oben. Arme aus den Schulterblättern heben.',e:'Stirn am Boden lassen',f:[{t:-4,l:[180,180],r:[180,180],a:[10,4],b:[10,4]},{t:-9,l:[180,180],r:[180,180],a:[-32,-32],b:[-26,-26]}]},
+ liege:{n:'Liegestütz',h:'Körper bleibt eine Linie. Ellenbogen schräg nach hinten, Brust Richtung Boden.',e:'Auf den Knien oder an der Tischkante',f:[{t:-20,l:[160,160],r:[160,160],a:[90,90],b:[90,90],an:'l'},{t:-8,l:[172,172],r:[172,172],a:[195,88],b:[195,88],an:'l'}]},
+ dive:{n:'Dive Bomber',h:'Aus dem herabschauenden Hund die Brust knapp über den Boden nach vorn und oben führen. Fließend zurück.',e:'Arme gestreckt lassen',f:[{t:35,l:[115,115],r:[115,115],a:[40,40],b:[40,40],an:'h'},{t:-50,l:[176,176],r:[176,176],a:[98,98],b:[98,98],an:'h',hd:-70}]},
+ knie:{n:'Kniebeuge',h:'Füße schulterbreit. Hüfte nach hinten unten, Brust aufrecht, Fersen bleiben am Boden.',e:'Bis zur Stuhlkante setzen',f:[{t:-90,l:[90,90],r:[90,90],a:[80,85],b:[80,85],an:'l'},{t:-58,l:[6,112],r:[6,112],a:[-4,-4],b:[-4,-4],an:'l'}]},
+ sprung:{n:'Kniebeuge mit Sprung',h:'Tief beugen, kraftvoll abspringen, leise landen und sofort wieder beugen.',e:'Auf die Zehen statt springen',f:[{t:-52,l:[8,114],r:[8,114],a:[110,140],b:[110,140],an:'l'},{t:-88,l:[92,92],r:[92,92],a:[-80,-80],b:[-80,-80],an:'l',up:14}]},
+ lunge:{n:'Ausfallschritt rückwärts',h:'Großer Schritt nach hinten, hinteres Knie knapp über den Boden. Aus der vorderen Ferse hochdrücken, Seiten abwechseln.',e:'Weniger tief',f:[{t:-90,l:[90,90],r:[92,92],a:[120,50],b:[120,50],an:'l'},{t:-88,l:[0,90],r:[96,170],a:[120,50],b:[120,50],an:'l'}]},
+ cossack:{n:'Cossack Squat',h:'Sehr breiter Stand. Gewicht auf ein Bein, tief beugen, das andere bleibt lang. Seiten abwechseln.',e:'Hände abstützen',f:[{t:-90,l:[62,62],r:[118,118],a:[60,-60],b:[120,-120],an:'r'},{t:-78,l:[14,116],r:[150,150],a:[40,-50],b:[110,-20],an:'r'}]},
+ kreuz:{n:'Kreuzheben mit gestreckten Beinen',h:'Hüfte weit nach hinten schieben, Rücken gerade, Knie nur leicht gebeugt. Über das Gesäß aufrichten.',e:'Hände an den Oberschenkeln',f:[{t:-90,l:[90,90],r:[90,90],a:[85,85],b:[85,85],an:'l'},{t:-6,l:[72,98],r:[72,98],a:[90,90],b:[90,90],an:'l'}]},
+ waage:{n:'Standwaage',h:'Auf einem Bein stehen, Oberkörper und anderes Bein in eine Linie kippen. Langsam zurück.',e:'Fingerspitzen an der Wand',s:1,f:[{t:-90,l:[90,90],r:[92,92],a:[85,85],b:[85,85],an:'l'},{t:-6,l:[86,92],r:[178,178],a:[90,90],b:[90,90],an:'l'}]},
+ storch:{n:'Storchenstand',h:'Auf einem Bein stehen, Knie auf Hüfthöhe heben, Arme lang nach oben. Kurz halten, kontrolliert zurück.',e:'Fußspitze antippen',s:1,f:[{t:-88,l:[90,90],r:[112,130],a:[95,95],b:[95,95],an:'l'},{t:-90,l:[90,90],r:[-5,90],a:[-82,-82],b:[-94,-94],an:'l'}]},
+ climb:{n:'Bergsteiger',h:'Liegestützposition. Knie abwechselnd zur Brust ziehen, Hüfte ruhig halten.',e:'Langsam steigen',f:[{t:-20,l:[160,160],r:[28,140],a:[90,90],b:[90,90],an:'h'},{t:-20,l:[28,140],r:[160,160],a:[90,90],b:[90,90],an:'h'}]},
+ hockst:{n:'Hocke und Stütz',h:'Aus der Hocke die Füße in den Stütz zurücksetzen und wieder heranholen. Bauch fest.',e:'Einzeln steigen',f:[{t:-20,l:[24,150],r:[24,150],a:[90,90],b:[90,90],an:'h'},{t:-20,l:[160,160],r:[160,160],a:[90,90],b:[90,90],an:'h'}]},
+ baer:{n:'Bärenstand',h:'Vierfüßlerstand, Knie knapp über dem Boden. Abwechselnd eine Hand zur Schulter führen.',e:'Knie zwischendurch ablegen',f:[{t:-5,l:[75,165],r:[75,165],a:[90,90],b:[90,90],an:'l'},{t:-5,l:[75,165],r:[75,165],a:[90,90],b:[62,-70],an:'l'}]},
+ hohl:{n:'Hohlhalte',h:'Rückenlage, Schultern und Beine flach anheben. Unterer Rücken drückt in den Boden.',e:'Knie anziehen',f:[{t:192,l:[-14,-14],r:[-14,-14],a:[-160,-160],b:[-160,-160]},{t:197,l:[-28,-28],r:[-28,-28],a:[-150,-150],b:[-150,-150]}]},
+ twist:{n:'Rumpfdrehen im Sitz',h:'Oberkörper leicht zurücklehnen, Fersen aufstellen oder heben. Hände von Seite zu Seite führen, Rücken lang.',e:'Fersen am Boden',f:[{t:-122,l:[-38,45],r:[-38,45],a:[20,0],b:[20,0]},{t:-122,l:[-38,45],r:[-38,45],a:[95,130],b:[95,130]}]},
+ rad:{n:'Radfahrer',h:'Rückenlage, Schulterblätter leicht heben. Knie und gegenüberliegenden Ellenbogen langsam zueinander.',e:'Kopf ablegen',f:[{t:200,l:[-105,5],r:[-16,-16],a:[-60,170],b:[-60,170]},{t:200,l:[-16,-16],r:[-105,5],a:[-60,170],b:[-60,170]}]},
+ hocke:{n:'Tiefe Hocke',h:'So tief wie bequem in die Hocke, Fersen am Boden. Arme abwechselnd nach oben strecken.',e:'Am Türrahmen festhalten',f:[{t:-68,l:[-14,118],r:[-14,118],a:[40,10],b:[40,10],an:'l'},{t:-80,l:[-14,118],r:[-14,118],a:[40,10],b:[-85,-85],an:'l'}]},
+ brust:{n:'Aufdrehen im Vierfüßler',h:'Eine Hand unter dem Körper durchfädeln, dann den Arm weit zur Decke öffnen.',e:'Hand am Hinterkopf',s:1,f:[{t:-14,l:[90,180],r:[90,180],a:[90,90],b:[125,150],an:'l'},{t:-14,l:[90,180],r:[90,180],a:[90,90],b:[-88,-88],an:'l'}]},
+ kind:{n:'Kindhaltung',h:'Gesäß zu den Fersen, Arme lang nach vorn. Ruhig in den Rücken atmen.',e:'Kissen unter die Stirn',f:[{t:16,l:[24,180],r:[24,180],a:[8,2],b:[8,2],an:'l'},{t:13,l:[26,180],r:[26,180],a:[2,2],b:[2,2],an:'l'}]},
+ beuger:{n:'Hüftbeuger dehnen',h:'Halber Kniestand. Becken nach vorn schieben, Oberkörper aufrecht, Arm auf der hinteren Seite nach oben.',e:'Hand am Stuhl',s:1,f:[{t:-90,l:[0,90],r:[95,178],a:[80,60],b:[100,95],an:'l'},{t:-98,l:[8,104],r:[118,178],a:[80,60],b:[-90,-80],an:'l'}]},
+ vorn:{n:'Vorbeuge',h:'Aus dem Stand nach vorn sinken lassen, Knie weich. Kopf und Arme hängen locker.',e:'Hände auf einen Stuhl',f:[{t:45,l:[86,92],r:[86,92],a:[90,20],b:[90,20],an:'l'},{t:62,l:[88,92],r:[88,92],a:[62,0],b:[62,0],an:'l'}]},
+ paeck:{n:'Knie zur Brust',h:'Rückenlage, beide Knie umfassen und sanft heranziehen. Rücken lang werden lassen.',e:'Ein Bein nach dem anderen',f:[{t:180,l:[-115,25],r:[-115,25],a:[-50,-15],b:[-50,-15]},{t:180,l:[-132,15],r:[-132,15],a:[-65,-40],b:[-65,-40]}]}
+};
+/* Buch, Zyklus 1: [Seiten, Übungen, Ausklang]. Fehlende Tage verweisen auf einen vorhandenen Tag. */
+const BOOK = {
+ '1-1':['36 bis 39','plcr star stork','afra'], '1-3':['40 und 41','plbr star stork','afra'], '1-5':['42 und 43','haul plcr plbr','afra'],
+ '2-1':['44 und 45',0,'1-1'], '2-3':['46 und 47','plbr star bosq','sarm'], '2-5':['48 und 49',0,'1-5'],
+ '3-1':['50 und 51',0,'1-1'], '3-3':['52 und 53',0,'2-3'], '3-5':['54 und 55',0,'1-5'],
+ '4-1':['56 und 57','plcr plbr haul','strad'], '4-3':['58 und 59',0,'2-3'], '4-5':['60 und 61','haul lowd rdl','strad'],
+ '5-1':['62 und 63','plcr kick hikn','pige'], '5-3':['64 und 65','blbr plcr ycuf','pige'], '5-5':['66 und 67',0,'4-5'],
+ '6-1':['68 und 69','plcr kick bosq','hrol'], '6-3':['70 und 71','blbr rdl hkic','hrol'], '6-5':['72 und 73','ycuf tarm blcr','hrol']
+};
+const BWARM = ['hipc','twre','point'], WORK = [40, 40, 40, 45, 50, 50];
+/* je Zyklus Mo bis Fr: Haltung, Mobilität, Stand | drei Core-Minuten */
+const PROG = [
+ ['bruecke hocke knie|stuetz kaefer hund','super brust storch|bruecke seite hund','kaefer welt kreuz|stuetz twist super','hund cossack storch|ypsilon seite bruecke','liege dreh lunge|stuetz kaefer super'],
+ ['bruecke cossack lunge|seite kaefer stuetz','ypsilon brust waage|hund bruecke seite','stuetz welt hockst|hohl twist super','super hocke storch|bruecke hund seite','liege cossack knie|climb kaefer ypsilon'],
+ ['seite welt sprung|baer kaefer super','hund brust waage|ypsilon bruecke seite','baer cossack hockst|hohl rad super','ypsilon hocke storch|hund seite bruecke','dive cossack lunge|climb hohl super'],
+ ['dive cossack sprung|hohl baer super','super brust waage|seite hund bruecke','climb welt kreuz|hohl rad stuetz','hund hocke waage|ypsilon seite bruecke','dive welt hockst|baer rad super']
+];
+const WARM = [['huefte','dreh','katze'],['hampel','welt','katze']], COOL = [['beuger','vorn','kind'],['paeck','vorn','kind']];
+const DAYS = {1:{n:'Kraft',u:'Beine und Rumpf'},2:{n:'Mobilität',u:'und Rücken',soft:1},3:{n:'Core',u:'Bauch und Rücken'},4:{n:'Mobilität',u:'und Haltung',soft:1},5:{n:'Ganzkörper',u:'Kraft und Ausdauer'}};
+const KAT = ['Haltung','Mobilität','Stand'];
+/* Figur berechnen */
+const L = {to:40,th:26,sh:26,ua:18,fa:18,ft:8}, rad = g => g * Math.PI / 180, go = (p, g, l) => [p[0] + Math.cos(rad(g)) * l, p[1] + Math.sin(rad(g)) * l];
+function pose(p){ const h = [0, 0], s = go(h, p.t, L.to), o = {h, s}; o.k = go(s, p.hd ?? p.t, 14);
+  for (const [n, x] of [['l', p.l], ['r', p.r]]) { o[n+1] = go(h, x[0], L.th * (p.ll || 1)); o[n+2] = go(o[n+1], x[1], L.sh * (p.ll || 1)); }
+  for (const [n, x] of [['a', p.a], ['b', p.b]]) { o[n+1] = go(s, x[0], L.ua * (p.al || 1)); o[n+2] = go(o[n+1], x[1], L.fa * (p.al || 1)); }
+  const low = Math.max(...Object.values(o).map(q => q[1]), o.k[1] + 5); const ax = p.x != null ? -p.x : p.an === 'l' ? o.l2[0] : p.an === 'r' ? o.r2[0] : p.an === 'h' ? o.a2[0] : 0;
+  for (const k in o) o[k] = [o[k][0] - ax, o[k][1] - low - (p.up || 0)];
+  const m = [(o.h[0] + o.s[0]) / 2, (o.h[1] + o.s[1]) / 2]; o.m = go(m, p.t + 90, p.c || 0); return o; }
+const lerpA = (x, y, u) => x + (y - x) * u;
+function figFrame(A, B, u){ const o = {}; for (const k in A) o[k] = [lerpA(A[k][0], B[k][0], u), lerpA(A[k][1], B[k][1], u)]; return o; }
+function figBox(id){ const F = EX[id].f.map(pose), q = F.flatMap(o => Object.values(o)), xs = q.map(p => p[0]), ys = q.map(p => p[1]); return {F, cx:(Math.min(...xs) + Math.max(...xs)) / 2, top:Math.min(...ys, ...F.map(o => o.k[1] - 9))}; }
+/* u von 0 bis 1 läuft durch alle Haltungen */
+function figAt(b, u){ const n = b.F.length - 1, v = Math.min(u, .99999) * n, i = Math.floor(v), f = v - i; return figFrame(b.F[i], b.F[i + 1], (1 - Math.cos(f * Math.PI)) / 2); }
+const pt = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+function figPaths(o){ return {r:`M${pt(o.h)}L${pt(o.r1)}L${pt(o.r2)}`, b:`M${pt(o.s)}L${pt(o.b1)}L${pt(o.b2)}`, t:`M${pt(o.h)}Q${pt([o.m[0]*2-(o.h[0]+o.s[0])/2, o.m[1]*2-(o.h[1]+o.s[1])/2])} ${pt(o.s)}`, l:`M${pt(o.h)}L${pt(o.l1)}L${pt(o.l2)}`, a:`M${pt(o.s)}L${pt(o.a1)}L${pt(o.a2)}`, k:o.k}; }
+function figSVG(id, u = 1, cls = ''){ const b = figBox(id), P = figPaths(figAt(b, u)); return `<svg class="fig ${cls}" data-fig="${id}" viewBox="${(b.cx - 78).toFixed(1)} ${(Math.min(b.top, -46) - 10).toFixed(1)} 156 ${(18 - Math.min(b.top, -46)).toFixed(1)}" aria-hidden="true"><path class="gr" d="M${(b.cx - 70).toFixed(1)} 6h140"/><path class="bk" data-p="r" d="${P.r}"/><path class="bk" data-p="b" d="${P.b}"/><path data-p="t" class="to" d="${P.t}"/><path data-p="l" d="${P.l}"/><path data-p="a" d="${P.a}"/><circle data-p="k" cx="${P.k[0].toFixed(1)}" cy="${P.k[1].toFixed(1)}" r="8.5"/></svg>`; }
+
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES = {kraft:['Training','#ff2d78',18],gruppe:['Fitnessgruppe','#ff8a00',60],padel:['Padel','#9bd800',60],tennis:['Tennis','#ffc800',90],ski:['Skifahren','#16b9ff',180],tour:['Skitour','#6d4bff',180],bike:['Mountainbike','#00c281',120],sonst:['Anderes','#c653ff',30]};
+const col = t => (TYPES[t] || TYPES.sonst)[1], dot = t => `<span class="dot" style="background:${t === 'cal' ? 'var(--mute)' : col(t)}"></span>`;
+/* ---------- Daten ---------- */
+const KEY = 'msl-1', DEF = {start:null, log:[], cal:[], calAt:null, own:[], ov:{}, we:[], set:{goal:240, time:'06:45', sound:true, voice:true, core:false, places:'', buf:30, g2:'', g4:'', glen:60}, vapid:null, fc:null};
+let S = structuredClone(DEF);
+try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) S = {...S, ...j, set:{...DEF.set, ...j.set}}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Speichern nicht möglich'); } };
+/* ---------- Zeit ---------- */
+const p2 = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, dt = s => new Date(s + 'T12:00'), plus = (s, n) => { const d = dt(s); d.setDate(d.getDate() + n); return iso(d); };
+const today = () => iso(new Date()), wd = s => dt(s).getDay() || 7, mon = s => plus(s, 1 - wd(s)), diff = (a, b) => Math.round((dt(b) - dt(a)) / 864e5);
+const mi = t => { const [h, m] = t.split(':'); return +h * 60 + +m; }, hm = m => p2(Math.floor(m / 60)) + ':' + p2(m % 60), nowM = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const WD = ['', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], fD = (s, o) => dt(s).toLocaleDateString('de-DE', o), long = s => fD(s, {weekday:'long', day:'numeric', month:'long'}), wdl = s => fD(s, {weekday:'long'});
+if (!S.start) { S.start = mon(today()); save(); }
+/* ---------- Trainingsplan ---------- */
+function prog(d){ const w = Math.max(0, Math.floor(diff(S.start, mon(d)) / 7)), k = wd(d); if (k > 5) return null;
+  const cyc = Math.floor(w / 6) % 4, wk = w % 6, key = `${wk + 1}-${k}`, bk = cyc === 0 && BOOK[key], src = bk && (bk[1] ? bk : BOOK[bk[2]]), g = x => ({id:x, ...EX[x]});
+  const pre = bk ? 'b' + key : cyc + '-' + k, mk = (id, i) => { const slot = `${pre}-${i}`, o = S.ov[slot]; return {id, slot, ...EX[id], ...(o ? (o.id ? {...EX[o.id], id:o.id} : {n:o.n, h:o.h || 'Eigene Übung aus dem Buch', e:'', s:0, own:1}) : {})}; };
+  const [m, c] = PROG[cyc][k - 1].split('|').map(x => x.split(' '));
+  if (bk) return {cyc, wk, book:1, pages:bk[0], from:bk[1] ? null : bk[2], day:{n:'Fit in neun Minuten', u:'Mo, Mi, Fr aus dem Buch'}, work:WORK[wk], main:src[1].split(' ').map(mk), core:S.set.core ? c.map((x, i) => mk(x, i + 3)) : [], warm:['marsch', ...BWARM].map(g), cool:[g(src[2])]};
+  return {cyc, wk, day:DAYS[k], work:DAYS[k].soft ? 45 : WORK[wk], main:m.map(mk), core:c.map((x, i) => mk(x, i + 3)), warm:WARM[k % 2].map(g), cool:COOL[k % 2].map(g)}; }
+function steps(P){ const o = [], a = (ph, x, w, r, len = 60) => o.push({ph, x, w, len, r});
+  if (P.book) { a('Aufwärmen', P.warm[0], 60); for (let r = 1; r <= 2; r++) P.warm.slice(1).forEach(x => a('Aufwärmen', x, 40, `Runde ${r} von 2`, 40)); } else P.warm.forEach(x => a('Aufwärmen', x, 60));
+  for (let r = 1; r <= 3; r++) P.main.forEach(x => a('Hauptteil', x, P.work, `Runde ${r} von 3`));
+  P.core.forEach(x => a('Core', x, P.work)); P.cool.forEach(x => { const l = P.book ? x.len || 120 : 60; a('Ausklang', x, l, '', l); }); return o; }
+const secs = st => st.reduce((a, x) => a + x.len, 0), mins = P => Math.round(secs(steps(P)) / 60);
+const fromTxt = P => { const [w, k] = P.from.split('-'); return `Die Buchseiten ${P.pages} fehlen noch. Bis dahin läuft hier das Training von Woche ${w}, ${['', 'Montag', '', 'Mittwoch', '', 'Freitag'][k]}.`; };
+/* ---------- Kalender ---------- */
+const isGroup = e => /fitness/i.test(e.title + ' ' + (e.loc || '')) && [2, 4].includes(wd(e.d)) && Math.abs(e.s - mi(S.set['g' + wd(e.d)])) <= 60;
+const evs = d => [...S.cal, ...S.own].filter(e => e.d === d).sort((a, b) => a.s - b.s);
+const group = d => { const k = wd(d); if (!S.set['g' + k]) return null; const s = mi(S.set['g' + k]); return {s, e:s + S.set.glen}; };
+function clash(d){ const g = group(d); if (!g) return []; return evs(d).filter(e => !e.all && !isGroup(e) && e.s < g.e && e.e > g.s - S.set.buf); }
+function busy(d){ const o = evs(d).filter(e => !e.all).map(e => [e.s, e.e]), g = group(d); if (g) o.push([g.s - S.set.buf, g.e]); return o; }
+const free = (d, a, b) => !busy(d).some(([s, e]) => s < b && e > a);
+function slot(d, len, from, to){ for (let t = from; t + len <= to; t += 15) if (free(d, t, t + len)) return t; return null; }
+function trainAt(d){ let w = mi(S.set.time); if (d === today() && nowM() > w) return slot(d, 20, Math.ceil((nowM() + 5) / 15) * 15, 1320); return free(d, w, w + 20) ? w : slot(d, 20, 390, 1290); }
+const knows = d => S.calAt && diff(S.calAt.slice(0, 10), d) <= 14 && Date.now() - Date.parse(S.calAt) < 4 * 864e5;
+/* Padel: vor oder nach einem Termin an einem Padel-Ort, inkl. 15 min Weg je Seite */
+function padel(d){ const pl = S.set.places.split(',').map(x => x.trim()).filter(Boolean), hit = evs(d).filter(e => !isGroup(e) && !/padel/i.test(e.title)).map(e => ({e, p:pl.find(p => (e.title + ' ' + (e.loc || '')).toLowerCase().includes(p.toLowerCase()))})).filter(x => x.p);
+  if (!hit.length || evs(d).some(e => /padel/i.test(e.title))) return null;
+  for (const {e, p} of hit) { const c = e.all ? [slot(d, 90, 720, 1260)] : [e.e, e.s - 90];
+    for (const t of c) if (t != null && t >= 480 && t + 90 <= 1290 && free(d, t, t + 90) && (d > today() || t > nowM() + 60)) return {p, s:t + 15, e:t + 75, near:e.title, pos:t >= e.e || e.all ? 'nach' : 'vor'}; }
+  return null; }
+/* ---------- Schnee ---------- */
+let SN = null, fcErr = '';
+async function loadSnow(force){ if (!force && S.fc && Date.now() - S.fc.at < 2 * 36e5 && SN) return;
+  try { SN = SN || await import('./schnee.js'); S.fc = await SN.forecast(); fcErr = ''; save(); } catch (e) { fcErr = 'Wetterdaten sind gerade nicht erreichbar.'; }
+  if (tab !== 'mehr' && !$('dlg').open) render(); }
+const fday = (a, d) => a.days.find(x => x.d === d), bestOf = (d, k) => S.fc && SN ? SN.best(S.fc, d, k) : null, homeW = d => S.fc && S.fc.home.find(x => x.d === d);
+function skiTip(d){ const b = bestOf(d, 'ski'); if (!b || b.s < 65) return null; const we = wd(d) > 5; let when = '';
+  if (!we) { if (!knows(d)) when = 'Kalender noch prüfen.'; else if (free(d, 480, 840)) when = 'Vormittag bis 14 Uhr ist frei.'; else if (free(d, 690, 990)) when = 'Zwischen 11:30 und 16:30 Uhr ist frei.'; else return null; }
+  return {t:`${wdl(d)}: ${SN.label(b.s)} zum Skifahren`, b:`${b.area.name}, ${SN.snowText(b.x)}. ${when}`, type:'ski', d}; }
+function weekend(d){ const h = homeW(d); if (!h || !SN) return null; const s = bestOf(d, 'ski'), t = bestOf(d, 'tour'), low = S.fc.areas.find(a => a.kind === 'tour'), dep = low && fday(low, d);
+  const c = []; if (s) c.push([s.s, 'ski', `Skifahren mit der Familie: ${s.area.name}, ${SN.snowText(s.x)}`]);
+  if (t) c.push([t.s - 5, 'tour', `Skitour in den Chiemgauer Alpen, ${SN.snowText(t.x)}. Vorher Lawinenlagebericht lesen.`]);
+  if (dep && (dep.depth ?? 0) < 15) c.push([20 + Math.min(h.sun, 6) * 8 + Math.min(Math.max(h.tmax, 0), 18) - h.mm * 8, 'bike', `Mountainbike im Tal, bis ${Math.round(h.tmax)} °C, ${Math.round(h.sun)} h Sonne`]);
+  c.push([50, 'tennis', 'Tennis mit deinem Freund, die Berge lohnen sich an diesem Tag weniger']); return c.sort((a, b) => b[0] - a[0])[0]; }
+/* ---------- Auswertung ---------- */
+const logs = d => S.log.filter(x => x.d === d), wmin = m => S.log.filter(x => x.d >= m && x.d <= plus(m, 6)).reduce((a, x) => a + x.min, 0);
+const planned = d => { const o = []; if (wd(d) < 6) o.push(['kraft', mins(prog(d))]); if (group(d)) o.push(['gruppe', S.set.glen]); if (wd(d) > 5) o.push(['ski', 90]); return o; };
+const doneT = d => logs(d).some(x => x.type === 'kraft');
+/* Die Schnecke: eine Umdrehung = eine Woche, außen die aktuelle */
+function spiral(){ const T = today(), M = mon(T), N = 5, r0 = 72, pit = 19.5, C = 190, gap = .045, P = (a, r) => [C + Math.cos(a) * r, C + Math.sin(a) * r];
+  const at = u => { const a = -Math.PI / 2 + u * 2 * Math.PI; return P(a, r0 + pit * u); };
+  const arc = (u0, u1) => { const n = Math.max(2, Math.ceil((u1 - u0) * 42)); let s = ''; for (let i = 0; i <= n; i++) { const p = at(u0 + (u1 - u0) * i / n); s += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); } return s; };
+  let o = '', now = '';
+  for (let w = 0; w < N; w++) for (let k = 0; k < 7; k++) { const d = plus(M, (w - N + 1) * 7 + k), u0 = w + k / 7 + gap / 2 / (1 + w * .5), u1 = w + (k + 1) / 7 - gap / 2 / (1 + w * .5), L = logs(d), sum = L.reduce((a, x) => a + x.min, 0);
+    o += `<path d="${arc(u0, u1)}" stroke="var(--track)" stroke-width="6"/>`;
+    const seg = (list, tot, wid, op) => { let u = u0; list.forEach(([t, m]) => { const e = u + (u1 - u0) * m / tot; o += `<path d="${arc(u, e)}" stroke="${col(t)}" stroke-width="${wid}" opacity="${op}"/>`; u = e; }); };
+    if (d >= T && w === N - 1) { const pl = planned(d).filter(([t]) => !L.some(x => x.type === t)); if (pl.length) seg(pl, pl.reduce((a, x) => a + x[1], 0), 10, .3); }
+    if (sum) seg(L.map(x => [x.type, x.min]), sum, Math.min(17, 9 + sum / 15), 1);
+    if (d === T) { const p = at((u0 + u1) / 2); now = `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2.5"/>`; } }
+  let l = ''; for (let k = 0; k < 7; k++) { const u = N - 1 + (k + .5) / 7, a = -Math.PI / 2 + u * 2 * Math.PI, p = P(a, r0 + pit * u + 17); l += `<text x="${p[0].toFixed(1)}" y="${(p[1] + 4.5).toFixed(1)}"${k + 1 === wd(T) ? ' style="fill:var(--ink)"' : ''}>${WD[k + 1]}</text>`; }
+  const m = wmin(M);
+  return `<svg class="sp" viewBox="0 0 380 380" role="img" aria-label="Bewegung der letzten fünf Wochen. Diese Woche ${m} von ${S.set.goal} Minuten."><g fill="none" stroke-linecap="round">${o}${now}</g>${l}<text class="big" x="190" y="200">${m}</text><text x="190" y="221">von ${S.set.goal} min</text></svg>`; }
+/* ---------- Ansichten ---------- */
+let tab = 'heute', selD = null, selS = null;
+const TABS = {heute:['Heute','<path d="M12 12a1.5 1.5 0 1 0-1.5-1.5C10.500 13 12.500 14.500 14.500 14 17 13.300 17.500 10 16 7.800 13.800 4.800 9.500 5 7 7.500 3.800 11 5 16.500 9 18.800c3.500 2 7.500 1 10-1.500"/>'],training:['Training','<path d="M4 9v6M7.500 6.500v11M16.500 6.500v11M20 9v6M7.500 12h9"/>'],woche:['Woche','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>'],berge:['Berge','<path d="M3 19 9.500 7l4 7 2.500-4L21 19zM7.700 10.500l2 1.500 1.700-1.500"/>'],mehr:['Mehr','<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>']};
+const clashHTML = d => { const c = clash(d), g = group(d); return c.length ? `<div class="warn">${wdl(d)}: „${esc(c[0].title)}“ (${hm(c[0].s)} bis ${hm(c[0].e)}) kollidiert mit der Fitnessgruppe um ${hm(g.s)} Uhr. Bitte verschieben. ${S.set.buf} min Vorlauf sind eingerechnet.</div>` : ''; };
+function evHTML(d){ let o = []; const g = group(d), tr = trainAt(d);
+  if (wd(d) < 6) o.push([doneT(d) ? 0 : tr ?? 1439, `<div class="ev">${dot('kraft')}<div class="tm">${doneT(d) ? 'fertig' : tr == null ? 'offen' : hm(tr)}</div><div class="gr1">Training: ${prog(d).day.n}, ${mins(prog(d))} min${!doneT(d) && tr != null && tr !== mi(S.set.time) && !(d === today() && nowM() > mi(S.set.time)) ? '<span class="mu"> (verlegt, weil belegt)</span>' : ''}</div></div>`]);
+  if (g) o.push([g.s, `<div class="ev">${dot('gruppe')}<div class="tm">${hm(g.s)}</div><div class="gr1"><b>Fitnessgruppe</b></div></div>`]);
+  evs(d).filter(e => !isGroup(e)).forEach(e => o.push([e.all ? -1 : e.s, `<div class="ev">${dot('cal')}<div class="tm">${e.all ? 'ganzt.' : hm(e.s)}</div><div class="gr1">${esc(e.title)}${e.loc ? `<div class="mu sm">${esc(e.loc)}</div>` : ''}</div>${e.own ? `<button class="btn q s" data-a="delown" data-v="${e.own}" aria-label="${esc(e.title)} löschen">Löschen</button>` : ''}</div>`]));
+  return o.sort((a, b) => a[0] - b[0]).map(x => x[1]).join(''); }
+const tip = (t, h, b, btn = '') => `<div class="tip"><div class="ev" style="margin:0">${dot(t)}<div class="gr1"><h3>${esc(h)}</h3><p class="sm mu">${esc(b)}</p>${btn}</div></div></div>`;
+const icsBtn = (o) => `<div class="rowb"><button class="btn q s" data-a="ics" data-v="${esc(JSON.stringify(o))}">In den Kalender</button></div>`;
+const padelTip = d => { const p = padel(d); return p ? tip('padel', `${d === today() ? 'Heute' : wdl(d)} Padel in ${p.p}`, `${hm(p.s)} bis ${hm(p.e)} Uhr passt ${p.pos} „${p.near}“. Platz und Mitspieler jetzt organisieren.`, icsBtn({t:'Padel ' + p.p, d, s:p.s, e:p.e, l:p.p})) : ''; };
+const V = {
+heute(){ const T = today(), P = prog(T), done = doneT(T); let tips = '';
+  for (let n = 0; n < 8; n++) tips += clashHTML(plus(T, n));
+  let sug = ''; for (let n = 0, c = 0; n < 8 && c < 2; n++) { const x = padelTip(plus(T, n)); if (x) { sug += x; c++; } }
+  for (let n = 1, c = 0; n < 5 && c < 2; n++) { const x = skiTip(plus(T, n)); if (x) { sug += tip('ski', x.t, x.b, icsBtn({t:'Skifahren', d:x.d, s:510, e:840, l:''})); c++; } }
+  if (wd(T) > 5) { const w = weekend(T); if (w) sug = tip(w[1], 'Vorschlag für heute', w[2]) + sug; }
+  const go = P ? `<button class="go ${done ? 'done' : P.day.soft ? 'soft' : ''}" data-a="start" data-v="${T}"><span><h2>${done ? 'Training geschafft' : P.day.n}</h2><p>${done ? 'Noch eine Runde geht immer.' : (P.book ? `Zyklus ${P.cyc + 1}, Woche ${P.wk + 1}` : esc(P.day.u)) + `, ${mins(P)} Minuten`}</p><span class="cta">${done ? 'Nochmal starten' : 'Training starten'}</span></span>${figSVG(P.main[P.main[0].own ? 2 : 0].own ? 'bruecke' : P.main[P.main[0].own ? 2 : 0].id)}</button>` : `<div class="go soft" style="display:block;padding-right:20px"><h2>Wochenende</h2><p>Kein festes Training. Raus in die Berge oder auf den Platz.</p></div>`;
+  return `<p class="brand">mysportslife</p><h1>${long(T)}</h1>${tips}${spiral()}${go}
+  <div class="rowb"><button class="btn q" data-a="add">Aktivität eintragen</button><button class="btn q" data-a="free">Freier Timer</button></div>
+  <h2>Heute im Plan</h2>${evHTML(T) || '<p class="mu">Keine Termine.</p>'}
+  ${sug ? '<h2>Vorschläge</h2>' + sug : ''}
+  ${!S.set.g2 && !S.set.g4 || !S.set.places ? `<h2>Feste Termine eintragen</h2><p class="mu">Trage die Zeiten deiner Fitnessgruppe und deine Padel-Orte ein. Sie bleiben auf diesem Gerät.</p><div class="rowb"><button class="btn" data-a="fix">Einstellungen öffnen</button></div>` : ''}
+  ${!S.calAt ? `<h2>Kalender verbinden</h2><p class="mu">Mit deinen Terminen erkennt die App Kollisionen und Zeit für Padel.</p><div class="rowb"><button class="btn" data-a="cal">Kalender einrichten</button></div>` : !knows(T) ? `<div class="tip"><h3>Kalenderstand ist älter als vier Tage</h3><div class="rowb"><button class="btn s" data-a="clip">Neu übernehmen</button></div></div>` : ''}`; },
+training(){ const T = today(); selD = selD || (wd(T) > 5 ? plus(mon(T), 7) : T); const M = mon(selD), P = prog(selD);
+  const ex = (x, c, ed) => `<button class="ex" style="--c:${c}" data-a="${ed ? 'swap' : 'info'}" data-v="${ed ? x.slot : x.id}">${x.own ? `<span class="fig" style="font-weight:800;text-align:center">Buch</span>` : figSVG(x.id)}<span><h3>${esc(x.n)}</h3><span class="mu sm">${esc(x.k || x.h)}</span></span></button>`;
+  return `<h1>Training</h1><div class="wn"><button class="btn q s" data-a="wk" data-v="-7" ${M <= S.start ? 'disabled' : ''} aria-label="Vorige Woche">‹</button><b>Zyklus ${P.cyc + 1}, Woche ${P.wk + 1} von 6</b><button class="btn q s" data-a="wk" data-v="7" aria-label="Nächste Woche">›</button></div>
+  <div class="wk">${[1, 2, 3, 4, 5].map(k => { const d = plus(M, k - 1); return `<button data-a="day" data-v="${d}" aria-pressed="${d === selD}">${WD[k]}${doneT(d) ? ' ✓' : ''}</button>`; }).join('')}</div>
+  <h2>${P.day.n}${P.book ? '' : ' ' + esc(P.day.u)}</h2><p class="mu">${mins(P)} Minuten. Im Hauptteil je Übung ${P.work} s Belastung, ${60 - P.work} s Pause.${P.book && !P.from ? ' Buch Seite ' + P.pages + '.' : P.book ? '' : '' + (P.day.soft ? ' Leichte Ergänzung zwischen den Buchtagen.' : ' Eigene Auswahl, bis Zyklus ' + (P.cyc + 1) + ' aus dem Buch vorliegt.')}</p>${P.from ? `<div class="tip"><p>${fromTxt(P)}</p></div>` : ''}
+  <div class="rowb"><button class="btn" data-a="start" data-v="${selD}">Training starten</button><button class="btn q" data-a="free">Freier Timer</button></div>
+  <div class="blk"><h3>Aufwärmen${P.book ? ', 2 Runden je 8-mal' : ''}</h3><span class="mu">${P.book ? 5 : 3} min</span></div>${P.warm.map(x => ex(x, '#ff8a00')).join('')}
+  <div class="blk"><h3>Hauptteil, 3 Runden</h3><span class="mu">9 min</span></div>${P.main.map((x, i) => ex({...x, k:x.own ? x.h : P.book ? x.h : KAT[i]}, '#ff2d78', 1)).join('')}
+  ${P.core.length ? '<div class="blk"><h3>Core extra</h3><span class="mu">3 min</span></div>' : ''}${P.core.map(x => ex({...x, k:x.own ? x.h : 'Bauch und Rücken'}, '#6d4bff', 1)).join('')}
+  <div class="blk"><h3>Ausklang</h3><span class="mu">${P.book ? (P.cool[0].len ? '2:40' : 2) : 3} min</span></div>${P.cool.map(x => ex(x, '#00b377')).join('')}
+  <p class="mu sm" style="margin-top:18px">Montag, Mittwoch und Freitag folgen „Fit in neun Minuten“ von Mark Lauren und Joshua Clark. Dienstag und Donnerstag sind eine eigene leichte Auswahl. Tippe auf eine Übung im Hauptteil, um sie anzusehen oder zu tauschen.</p>`; },
+woche(){ const T = today(); let o = ''; for (let n = 0; n < 10; n++) { const d = plus(T, n), we = wd(d) > 5 ? weekend(d) : null, sk = wd(d) < 6 && n > 0 ? skiTip(d) : null;
+    o += `<section class="day ${n ? '' : 'td'}"><h3>${long(d)}</h3>${evHTML(d)}${clashHTML(d)}${padelTip(d)}${sk ? tip('ski', sk.t, sk.b, icsBtn({t:'Skifahren', d, s:510, e:840, l:''})) : ''}${we ? tip(we[1], TYPES[we[1]][0], we[2], icsBtn({t:TYPES[we[1]][0], d, s:570, e:570 + TYPES[we[1]][2], l:''})) : ''}</section>`; }
+  return `<h1>Woche</h1><p class="mu">${S.calAt ? 'Kalenderstand ' + new Date(S.calAt).toLocaleString('de-DE', {weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'}) + ' Uhr, ' + S.cal.length + ' Termine' : 'Noch kein Kalender übernommen'}</p><div class="rowb"><button class="btn s" data-a="${S.calAt ? 'clip' : 'cal'}">${S.calAt ? 'Kalender übernehmen' : 'Kalender einrichten'}</button><button class="btn q s" data-a="own">Termin eintragen</button></div>${o}`; },
+berge(){ if (!S.fc || !SN) return `<h1>Berge</h1><p class="mu">${fcErr || 'Wetterdaten werden geladen.'}</p>${fcErr ? '<div class="rowb"><button class="btn" data-a="snow">Erneut laden</button></div>' : ''}`;
+  const T = today(), ds = Array.from({length:7}, (_, i) => plus(T, i)), q = s => s >= 80 ? 'q3' : s >= 65 ? 'q2' : s >= 45 ? 'q1' : 'q0'; if (!selS) { let b = null; ds.slice(1).forEach(d => S.fc.areas.filter(a => a.kind === 'ski').forEach(a => { const x = fday(a, d); if (x && (!b || x.score > b.s)) b = {s:x.score, v:a.id + '|' + d}; })); selS = b ? b.v : 'steinplatte|' + T; }
+  const [ai, sd] = selS.split('|'), A = S.fc.areas.find(a => a.id === ai), x = fday(A, sd);
+  return `<h1>Berge</h1><p class="mu">Bergtag-Wert von 0 bis 100 aus Neuschnee, Sonne, Wind und Regen</p>
+  <div class="mt" style="margin-top:18px"><span></span>${ds.map(d => `<b>${WD[wd(d)]}</b>`).join('')}${S.fc.areas.map(a => `<span class="nm">${a.name}<br><span class="mu sm" style="font-weight:500">${a.kind === 'ski' ? 'Ski' : 'Skitour'}</span></span>` + ds.map(d => { const y = fday(a, d); return y ? `<button class="${q(y.score)}" data-a="cell" data-v="${a.id}|${d}" aria-pressed="${selS === a.id + '|' + d}" aria-label="${a.name}, ${wdl(d)}: ${y.score}">${y.score}</button>` : '<span>–</span>'; }).join('')).join('')}</div>
+  <p class="sm mu" style="margin-top:12px">Ab 65 gut, ab 80 sehr gut.</p>
+  ${x ? `<h2>${A.name}, ${long(sd)}</h2><ul class="li"><li><span class="gr1">Neuschnee in 48 h bis morgens</span><b>${Math.round(x.neu)} cm</b></li><li><span class="gr1">Schneehöhe am Berg (Modell)</span><b>${x.depth == null ? '–' : Math.round(x.depth) + ' cm'}</b></li><li><span class="gr1">Sonne</span><b>${x.sun.toFixed(1).replace('.', ',')} h</b></li><li><span class="gr1">Höchste Temperatur</span><b>${Math.round(x.tmax)} °C</b></li><li><span class="gr1">Böen</span><b>${Math.round(x.gust)} km/h</b></li></ul>${x.warn ? `<div class="warn">${x.warn}</div>` : ''}<div class="rowb"><button class="btn q s" data-a="ics" data-v="${esc(JSON.stringify({t:(A.kind === 'ski' ? 'Skifahren ' : 'Skitour ') + A.name, d:sd, s:510, e:840, l:A.name}))}">In den Kalender</button></div>` : ''}
+  <h2>Vor jeder Skitour</h2><p>Die App bewertet nur Wetter und Schnee, nicht die Lawinengefahr. Maßgeblich ist der Lagebericht: <a href="https://lawinenwarndienst.bayern.de/" style="color:var(--act)">Bayern</a>, <a href="https://avalanche.report/" style="color:var(--act)">Tirol</a>, <a href="https://lawine.salzburg.at/" style="color:var(--act)">Salzburg</a>.</p>
+  <p class="mu sm" style="margin-top:18px">${fcErr ? fcErr + ' ' : ''}Stand ${new Date(S.fc.at).toLocaleString('de-DE', {weekday:'short', hour:'2-digit', minute:'2-digit'})} Uhr. Neuschnee nach der Rechnung der <a href="https://steinski365.github.io/Neuschnee-App/" style="color:var(--act)">Neuschnee-App</a>. Berechnete Näherung, keine Messung am Ort. Wetterdaten: <a href="https://open-meteo.com/" style="color:var(--act)">Open-Meteo.com</a> (CC BY 4.0), GeoSphere Austria, DWD, ECMWF.</p>`; },
+mehr(){ const s = S.set, w = [...S.we].sort((a, b) => a.d < b.d ? -1 : 1), M = mon(today());
+  let wg = ''; if (w.length > 1) { const v = w.map(x => x.kg), lo = Math.min(...v) - .5, hi = Math.max(...v) + .5, t0 = dt(w[0].d), t1 = dt(w[w.length - 1].d), X = x => 8 + (dt(x.d) - t0) / Math.max(1, t1 - t0) * 304, Y = k => 84 - (k - lo) / (hi - lo) * 74; wg = `<svg viewBox="0 0 320 96" style="width:100%;margin-top:10px" role="img" aria-label="Gewichtsverlauf"><path d="M${w.map(x => X(x).toFixed(1) + ' ' + Y(x.kg).toFixed(1)).join('L')}" fill="none" stroke="#ff2d78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${w.map(x => `<circle cx="${X(x)}" cy="${Y(x.kg)}" r="4.5" fill="#ff2d78"/>`).join('')}</svg><p class="mu sm">${w[0].kg.toLocaleString('de-DE')} kg am ${fD(w[0].d, {day:'numeric', month:'numeric'})}, zuletzt ${w[w.length - 1].kg.toLocaleString('de-DE')} kg</p>`; }
+  return `<h1>Mehr</h1>
+  <details id="d-cal"><summary>Kalender übernehmen</summary><div><p>Easy Calendar zeigt die Termine des iPhone-Kalenders. Ein Kurzbefehl liest sie aus und legt sie in die Zwischenablage. Die Termine bleiben auf deinem iPhone.</p>
+  <h3 style="margin-top:14px">Einmal einrichten in der App „Kurzbefehle“</h3><ol><li>Neuen Kurzbefehl anlegen, Name „Sportkalender“.</li><li>Aktion <b>Kalenderereignisse suchen</b> hinzufügen. Filter: Startdatum liegt in den nächsten 14 Tagen. Limit aus.</li><li>Aktion <b>Mit jedem wiederholen</b> hinzufügen.</li><li>In die Schleife die Aktion <b>Text</b> setzen und aus Variablen diese Zeile bauen, jeweils auf „Wiederholungsobjekt“ tippen und das Feld wählen:<br><b>Startdatum | Enddatum | Titel | Ort</b><br>Bei Start- und Enddatum als Datumsformat „ISO 8601“ mit Uhrzeit wählen.</li><li>Nach der Schleife <b>Text kombinieren</b> (Wiederholungsergebnisse, neue Zeilen) und <b>In Zwischenablage kopieren</b>.</li></ol>
+  <p>Danach: Kurzbefehl antippen, App öffnen, hier übernehmen.</p><div class="rowb"><button class="btn" data-a="clip">Aus Zwischenablage übernehmen</button></div><label>Oder Termine hier einfügen<textarea id="calTxt" placeholder="2027-01-05T09:00 | 2027-01-05T10:30 | Baustelle | Rosenheim"></textarea></label><div class="rowb"><button class="btn q" data-a="calpaste">Eingefügte Termine übernehmen</button></div></div></details>
+  <details id="d-push"><summary>Mitteilungen</summary><div><p>Trage zuerst unter Einstellungen die Zeiten der Fitnessgruppe ein. Dann kommen: morgens das Training, am Dienstag und Donnerstag die Fitnessgruppe, zwei bis drei Tage vorher gute Skitage.</p><div class="rowb"><button class="btn" data-a="push">${S.vapid ? 'Code anzeigen' : 'Mitteilungen aktivieren'}</button></div><div id="pushOut"></div></div></details>
+  <details id="d-set"><summary>Einstellungen</summary><div><div class="g2"><label>Wochenziel in Minuten<input type="number" inputmode="numeric" data-s="goal" value="${s.goal}" min="30" max="1500"></label><label>Training um<input type="time" data-s="time" value="${s.time}"></label></div>
+  <div class="g2"><label>Gruppe Dienstag<input type="time" data-s="g2" value="${s.g2}"></label><label>Gruppe Donnerstag<input type="time" data-s="g4" value="${s.g4}"></label></div>
+  <div class="g2"><label>Dauer der Gruppe (min)<input type="number" inputmode="numeric" data-s="glen" value="${s.glen}"></label><label>Vorlauf davor (min)<input type="number" inputmode="numeric" data-s="buf" value="${s.buf}"></label></div>
+  <label>Aktuelle Programmwoche (1 bis 24)<input type="number" inputmode="numeric" data-s="week" value="${Math.floor(diff(S.start, M) / 7) % 24 + 1}" min="1" max="24"></label>
+  <label>Orte für Padel<input placeholder="Orte mit Komma trennen" data-s="places" value="${esc(s.places)}"></label>
+  <label class="ck"><input type="checkbox" data-s="core" ${s.core ? 'checked' : ''}>3 Minuten Core extra an den Buchtagen</label><label class="ck"><input type="checkbox" data-s="sound" ${s.sound ? 'checked' : ''}>Töne im Timer</label><label class="ck"><input type="checkbox" data-s="voice" ${s.voice ? 'checked' : ''}>Übungen ansagen</label></div></details>
+  <details id="d-we"><summary>Gewicht</summary><div><p>Einmal pro Woche genügt, am besten morgens am selben Wochentag. Es zählt die Richtung über mehrere Wochen.</p>${wg}<div class="g2" style="align-items:end"><label>Heute in kg<input id="kg" inputmode="decimal" placeholder="z. B. 82,5"></label><button class="btn" data-a="kg">Eintragen</button></div>${w.length ? '<div class="rowb"><button class="btn q s" data-a="kgdel">Letzten Eintrag löschen</button></div>' : ''}</div></details>
+  <details id="d-log"><summary>Eingetragene Aktivitäten</summary><div><ul class="li">${[...S.log].sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 40).map(x => `<li>${dot(x.type)}<span class="gr1">${TYPES[x.type][0]}, ${x.min} min<br><span class="mu sm">${long(x.d)}</span></span><button class="btn q s" data-a="dellog" data-v="${x.id}">Löschen</button></li>`).join('') || '<li class="mu">Noch nichts eingetragen.</li>'}</ul></div></details>
+  <details id="d-bak"><summary>Sicherung</summary><div><p>Alle Daten liegen nur auf diesem Gerät. Kopiere ab und zu eine Sicherung, zum Beispiel in deine Notizen.</p><div class="rowb"><button class="btn q" data-a="bak">Sicherung kopieren</button></div><label>Sicherung einspielen<textarea id="bakTxt"></textarea></label><div class="rowb"><button class="btn q" data-a="restore">Einspielen und Daten ersetzen</button></div></div></details>
+  <p class="mu sm" style="margin-top:22px">Bei Schmerzen Übung abbrechen. Nach längerer Pause oder bei Vorerkrankungen, besonders an Rücken oder Herz, das Programm vorher ärztlich abklären.</p>`; }
+};
+function render(keep){ const op = [...document.querySelectorAll('details[open]')].map(x => x.id); $('app').innerHTML = V[tab](); op.forEach(i => $(i) && ($(i).open = true));
+  $('tabs').innerHTML = Object.entries(TABS).map(([k, [n, p]]) => `<button data-a="tab" data-v="${k}" ${k === tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${n}</button>`).join(''); if (keep === 'top') scrollTo(0, 0); }
+let tT; function toast(t){ $('toast').textContent = t; clearTimeout(tT); tT = setTimeout(() => $('toast').textContent = '', 3200); }
+const dlg = h => { $('dlg').innerHTML = h; if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; }, shut = () => $('dlg').close();
+/* ---------- Kalendertext lesen ---------- */
+const MON = {jan:1, feb:2, 'mär':3, mar:3, mrz:3, apr:4, mai:5, jun:6, jul:7, aug:8, sep:9, okt:10, nov:11, dez:12};
+function when(t){ t = t.trim(); let m = t.match(/(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d):(\d\d))?/); if (m) return {d:`${m[1]}-${m[2]}-${m[3]}`, m:m[4] == null ? null : +m[4] * 60 + +m[5]};
+  m = t.match(/(\d{1,2})\.\s*(\d{1,2}|[A-Za-zäÄ]{3,9})\.?\s*(\d{2,4})(?:\D+(\d{1,2}):(\d\d))?/); if (!m) return null; const mo = +m[2] || MON[m[2].slice(0, 3).toLowerCase()]; if (!mo) return null;
+  return {d:`${m[3].length === 2 ? '20' + m[3] : m[3]}-${p2(mo)}-${p2(+m[1])}`, m:m[4] == null ? null : +m[4] * 60 + +m[5]}; }
+function parseCal(txt){ const o = []; for (const l of txt.split(/\r?\n/)) { const f = l.split('|'); if (f.length < 3) continue; const a = when(f[0]), b = when(f[1]); if (!a) continue;
+    const all = a.m == null || (b && b.d > a.d && a.m === 0 && b.m === 0) || (b && a.m === 0 && b.m === 1439), title = f[2].trim() || 'Termin', loc = f.slice(3).join('|').trim(), end = b ? b.d : a.d;
+    for (let d = a.d, n = 0; d <= end && n < 31; d = plus(d, 1), n++) { if (all) { if (n && d === end && b.m === 0) break; o.push({d, s:0, e:1440, all:1, title, loc}); } else { const s = n ? 0 : a.m, e = d === end ? (b && b.m != null ? b.m : a.m + 60) : 1440; if (e > s || !n) o.push({d, s, e:Math.max(e, s + 5), title, loc}); } } }
+  return o; }
+function takeCal(t){ const c = parseCal(t || ''); if (!c.length) { toast('Keine Termine erkannt'); return false; } S.cal = c; S.calAt = new Date().toISOString(); save(); const T = today(), n = Array.from({length:14}, (_, i) => clash(plus(T, i)).length).reduce((a, b) => a + b, 0); toast(`${c.length} Termine übernommen${n ? ', ' + n + ' Kollision' + (n > 1 ? 'en' : '') : ''}`); return true; }
+/* ---------- Kalenderdatei ---------- */
+function ics(o){ const q = s => String(s).replace(/([,;\\])/g, '\\$1'), z = m => o.d.replace(/-/g, '') + 'T' + hm(m).replace(':', '') + '00';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//mysportslife//DE', 'BEGIN:VEVENT', `UID:${o.d}-${o.s}-${Date.now()}@mysportslife`, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART:' + z(o.s), 'DTEND:' + z(o.e), 'SUMMARY:' + q(o.t), ...(o.l ? ['LOCATION:' + q(o.l)] : []), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + q(o.t), 'TRIGGER:-PT12H', 'END:VALARM', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + q(o.t), 'TRIGGER:-PT1H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n'); }
+async function shareIcs(o){ const f = new File([ics(o)], 'mysportslife.ics', {type:'text/calendar'}); if (navigator.canShare && navigator.canShare({files:[f]})) { try { await navigator.share({files:[f]}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); }
+/* ---------- Mitteilungen ---------- */
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => Uint8Array.from(atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function push(){ const out = $('pushOut'), say = t => { out.innerHTML = '<p class="tip"></p>'; out.firstChild.textContent = t; };
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return say('Mitteilungen gehen auf dem iPhone nur, wenn die App über „Teilen“ und „Zum Home-Bildschirm“ installiert und von dort gestartet wird.');
+  try { if (await Notification.requestPermission() !== 'granted') return say('Mitteilungen sind nicht erlaubt. Ändern kannst du das in den iPhone-Einstellungen unter Mitteilungen, mysportslife.');
+    const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+    if (!S.vapid || !sub) { if (sub) await sub.unsubscribe(); const k = await crypto.subtle.generateKey({name:'ECDSA', namedCurve:'P-256'}, true, ['sign', 'verify']), j = await crypto.subtle.exportKey('jwk', k.privateKey); const v = {pub:b64(await crypto.subtle.exportKey('raw', k.publicKey)), priv:j.d}; sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:un64(v.pub)}); S.vapid = v; save(); }
+    const code = JSON.stringify({...S.vapid, g:{2:S.set.g2, 4:S.set.g4}, sub:sub.toJSON()});
+    out.innerHTML = `<p class="tip">Dieser Code gehört nur in das GitHub-Secret <b>MSL_PUSH</b> (Settings, Secrets and variables, Actions). Nirgends sonst einfügen, er ist wie ein Schlüssel. Er enthält auch die Zeiten der Fitnessgruppe. Änderst du sie, kopiere den Code neu.</p><div class="rowb"><button class="btn" data-a="copypush">Code kopieren</button></div>`; out.dataset.c = code;
+  } catch (e) { say('Das hat nicht geklappt: ' + e.message); } }
+const copy = async t => { try { await navigator.clipboard.writeText(t); toast('Kopiert'); } catch (e) { dlg(`<h2 style="margin-top:0">Bitte markieren und kopieren</h2><textarea readonly rows="8">${esc(t)}</textarea><div class="rowb"><button class="btn" data-a="shut">Schließen</button></div>`); } };
+/* ---------- Timer ---------- */
+let R = null, AC = null, wake = null;
+function beep(f, l = .14, v = .35){ if (!S.set.sound || !AC) return; const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + l); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + l); }
+function speak(t){ if (!S.set.voice || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; speechSynthesis.speak(u); }
+async function lock(on){ try { if (on && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); else if (wake) { await wake.release(); wake = null; } } catch (e) {} }
+function audio(){ try { if (navigator.audioSession) navigator.audioSession.type = 'transient'; AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {} }
+const DIAL = (() => { let s = ''; for (let i = 0; i <= 160; i++) { const u = i / 160, a = -Math.PI / 2 + u * 4 * Math.PI, r = 58 + 32 * u; s += (i ? 'L' : 'M') + (100 + Math.cos(a) * r).toFixed(1) + ' ' + (100 + Math.sin(a) * r).toFixed(1); } return s; })();
+const BG = {'Aufwärmen':'#ffb454', 'Hauptteil':'#ff8fb3', 'Core':'#b9a5ff', 'Ausklang':'#7fe3b4', 'Timer':'#ffd54a'}, REST = '#8fdcff';
+function run(st, d){ if (!st.length) return; audio(); R = {st, i:0, left:-1, el:0, run:true, d, t:performance.now(), pre:5, sec:null, fr:st[0].free}; $('tm').hidden = false; document.body.style.overflow = 'hidden'; lock(1); paint(); speak('Es geht los mit ' + st[0].x.n); requestAnimationFrame(tick); }
+function paint(){ const s = R.st[R.i], x = s.x, nx = R.st[R.i + 1];
+  $('tm').innerHTML = `<div class="hd"><span id="tL"></span><button class="x" data-a="tx" aria-label="Timer beenden">✕</button></div><div class="mid"><div class="dial"><svg viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-width="12"><path d="${DIAL}" stroke="rgba(255,255,255,.45)"/><path id="tD" d="${DIAL}" pathLength="1000" stroke="#1b1340" stroke-dasharray="1000 1100"/></svg><div class="in"><div class="sec" id="tS" role="timer"></div><b id="tM"></b></div></div>${x.id ? `<div class="fw">${figSVG(x.id, 0)}</div>` : ''}<h2>${esc(x.n)}</h2><p class="hint" id="tH"></p></div><p class="nx" id="tN"></p>${s.free ? '' : `<div class="pr">${R.st.map((_, i) => `<i class="${i < R.i ? 'd' : ''}"></i>`).join('')}</div>`}
+  <div class="ct"><button data-a="tb" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12zM5 5h2.500v14H5z"/></svg></button><button class="pl" data-a="tp" id="tP"></button><button data-a="tn" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16.500 5H19v14h-2.500z"/></svg></button></div>`;
+  R.box = x.id ? figBox(x.id) : null; R.ps = x.id ? [...$('tm').querySelectorAll('.fig [data-p]')] : null; $('tN').textContent = nx ? 'Danach: ' + nx.x.n : s.free ? 'Beginnt von vorn, bis du beendest' : 'Letzte Übung'; btn(); show(); }
+const btn = () => { const b = $('tP'); if (!b) return; b.innerHTML = R.run ? '<svg viewBox="0 0 24 24"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'; b.setAttribute('aria-label', R.run ? 'Pause' : 'Weiter'); };
+function show(){ const s = R.st[R.i], pre = R.pre > 0, rest = !pre && R.el >= s.w, left = pre ? R.pre : s.len - R.el, n = Math.ceil(left - .001); $('tS').style.fontSize = n > 99 ? 'min(19vw,10dvh)' : '';
+  $('tS').textContent = n; $('tD').style.strokeDasharray = `${pre ? 1000 : Math.max(0, left / s.len * 1000)} 2200`; $('tm').style.background = pre ? '#fff3c9' : rest ? REST : BG[s.ph];
+  $('tM').textContent = pre ? 'Bereit machen' : rest ? 'Pause' : s.x.s ? (R.el < s.w / 2 ? 'Erste Seite' : 'Andere Seite') : ''; $('tL').textContent = s.free ? `Runde ${R.lap || 1}` : `${s.ph}${s.r ? ', ' + s.r : ''}, ${R.i + 1} von ${R.st.length}`;
+  $('tH').textContent = s.x.h || ''; if (R.ps) { const T = 1.7 * (R.box.F.length - 1), c = performance.now() / 1000 % (2 * T) / T, P = figPaths(figAt(R.box, rest ? 0 : c < 1 ? c : 2 - c)); R.ps.forEach(e => { const k = e.dataset.p; if (k === 'k') { e.setAttribute('cx', P.k[0]); e.setAttribute('cy', P.k[1]); } else e.setAttribute('d', P[k]); }); }
+  return n; }
+function tick(){ if (!R) return; const t = performance.now(), dtm = Math.min(5, (t - R.t) / 1000); R.t = t; if (R.run) step(dtm); if (R) { show(); requestAnimationFrame(tick); } }
+function step(x){ const s = R.st[R.i];
+  if (R.pre > 0) { const a = Math.ceil(R.pre); R.pre -= x; if (R.pre <= 0) { R.pre = 0; beep(1040, .4); } else if (Math.ceil(R.pre) < a && Math.ceil(R.pre) <= 3) beep(620); return; }
+  const o = R.el; R.el += x; const cross = v => o < v && R.el >= v;
+  if (s.w < s.len && cross(s.w)) { beep(440, .35); const nx = R.st[R.i + 1]; if (nx) speak('Pause. Danach ' + nx.x.n); }
+  if (s.x.s && cross(s.w / 2)) { beep(780, .2); speak('Seite wechseln'); }
+  for (const k of [3, 2, 1]) if (cross(s.len - k)) beep(620);
+  if (R.el >= s.len) { const over = R.el - s.len; if (s.free) { R.lap = (R.lap || 1) + 1; R.el = over; beep(1040, .4); return; } if (R.i + 1 >= R.st.length) return finish(); R.i++; R.el = over; beep(1040, .4); if (s.w === s.len) speak(R.st[R.i].x.n); paint(); } }
+function close(){ R = null; $('tm').hidden = true; document.body.style.overflow = ''; lock(0); try { speechSynthesis.cancel(); } catch (e) {} render(); }
+function finish(){ beep(780, .2); setTimeout(() => beep(1180, .6), 180); speak('Geschafft. Stark!'); const m = Math.round(secs(R.st) / 60); addLog('kraft', m, today()); close(); tab = 'heute'; render('top'); toast(`Training geschafft, ${m} Minuten eingetragen`); }
+const addLog = (type, min, d) => { S.log.push({id:Date.now() + '' + Math.random().toString(36).slice(2, 6), d, type, min}); save(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (R && R.run) { R.run = false; btn(); } } else { if (R) { R.t = performance.now(); lock(1); } else { if ((tab === 'heute' || tab === 'woche') && !$('dlg').open) render(); loadSnow(); } } });
+/* ---------- Eingaben ---------- */
+let pick = 'padel'; const dm = () => Math.round(secs(R.st.slice(0, R.i)) / 60);
+const addDlg = () => dlg(`<h2 style="margin-top:0">Aktivität eintragen</h2><div class="pk">${Object.entries(TYPES).map(([k, v]) => `<button data-a="pick" data-v="${k}" aria-pressed="${k === pick}">${dot(k)}${v[0]}</button>`).join('')}</div><div class="g2"><label>Minuten<input id="aM" type="number" inputmode="numeric" value="${TYPES[pick][2]}"></label><label>Tag<input id="aD" type="date" value="${today()}" max="${today()}"></label></div><div class="rowb"><button class="btn" data-a="addok">Eintragen</button><button class="btn q" data-a="shut">Abbrechen</button></div>`);
+const ACT = {
+ tab(v){ tab = v; if (v !== 'training') selD = null; render('top'); }, shut,
+ day(v){ selD = v; render(); }, wk(v){ const d = plus(selD, +v); if (mon(d) >= S.start) { selD = d; render(); } }, cell(v){ selS = v; render(); }, snow(){ loadSnow(1); },
+ start(v){ const P = prog(v); run(steps(P), v); },
+ free(){ dlg(`<h2 style="margin-top:0">Freier Timer</h2><p class="mu">Zählt rückwärts und beginnt von vorn, bis du beendest.</p><div class="g2"><label>Einheit in Sekunden<input id="fL" type="number" inputmode="numeric" value="60" min="10" max="900"></label><label>davon Pause<input id="fP" type="number" inputmode="numeric" value="0" min="0"></label></div><div class="rowb"><button class="btn" data-a="freego">Timer starten</button><button class="btn q" data-a="shut">Abbrechen</button></div>`); },
+ freego(){ const l = Math.min(900, Math.max(10, +$('fL').value || 60)), p = Math.min(l - 5, Math.max(0, +$('fP').value || 0)); shut(); run([{ph:'Timer', x:{n:'Freier Timer', h:''}, w:l - p, len:l, free:1}]); },
+ tx(){ if (R.st[0].free || R.i < 3 && R.pre === 0 && R.i === 0) return close(); R.run = false; btn(); dlg(`<h2 style="margin-top:0">Training beenden?</h2><p>Du hast ${dm()} von ${Math.round(secs(R.st) / 60)} Minuten geschafft.</p><div class="rowb"><button class="btn" data-a="tres">Weitermachen</button>${dm() ? `<button class="btn q" data-a="tend">Beenden und ${dm()} min eintragen</button>` : ''}<button class="btn q" data-a="tdrop">Ohne Eintrag beenden</button></div>`); },
+ tres(){ shut(); ACT.tp(); }, tend(){ const m = dm(); shut(); addLog('kraft', m, today()); close(); }, tdrop(){ shut(); close(); },
+ tp(){ R.run = !R.run; R.t = performance.now(); if (R.run) audio(); btn(); }, tn(){ if (R.st[0].free) { R.el = 0; R.lap = (R.lap || 1) + 1; return; } if (R.i + 1 < R.st.length) { R.i++; R.el = 0; R.pre = 0; paint(); speak(R.st[R.i].x.n); } }, tb(){ R.pre = 0; if (R.el < 3 && R.i) R.i--; R.el = 0; paint(); },
+ info(v){ const x = EX[v]; dlg(`<div style="max-width:230px;margin:0 auto;color:#ff2d78">${figSVG(v)}</div><h2>${x.n}</h2><p>${x.h}</p><p class="mu" style="margin-top:8px">Leichter: ${x.e}</p><div class="rowb"><button class="btn" data-a="shut">Schließen</button></div>`); },
+ swap(v){ const P = prog(selD), x = [...P.main, ...P.core].find(y => y.slot === v); dlg(`${x.own ? '' : `<div style="max-width:210px;margin:0 auto;color:#ff2d78">${figSVG(x.id)}</div>`}<h2 style="margin-top:0">${esc(x.n)}</h2><p>${esc(x.h)}</p>${x.pg ? `<p class="mu" style="margin-top:8px">Im Buch auf Seite ${x.pg}</p>` : ''}${x.e ? `<p class="mu" style="margin-top:8px">Leichter: ${x.e}</p>` : ''}<h2>Übung tauschen</h2><label style="margin-top:0">Aus der Liste<select id="sw"><option value="">Bitte wählen</option>${Object.entries(EX).sort((a, b) => a[1].n.localeCompare(b[1].n)).map(([k, y]) => `<option value="${k}">${y.n}</option>`).join('')}</select></label><label>Oder aus deinem Buch<input id="swN" placeholder="Name der Übung" maxlength="50"></label><label>Hinweis<input id="swH" placeholder="z. B. Buch Seite 84, langsam senken" maxlength="140"></label><p class="mu sm" style="margin-top:8px">${v[0] === 'b' ? 'Gilt für diesen Trainingstag.' : 'Gilt für diesen Wochentag im ganzen Zyklus.'}</p><div class="rowb"><button class="btn" data-a="swok" data-v="${v}">Übung tauschen</button>${S.ov[v] ? `<button class="btn q" data-a="swdel" data-v="${v}">Zurücksetzen</button>` : ''}<button class="btn q" data-a="shut">Schließen</button></div>`); },
+ swok(v){ const n = $('swN').value.trim(), id = $('sw').value; if (!n && !id) return toast('Bitte eine Übung wählen oder eintragen'); S.ov[v] = n ? {n, h:$('swH').value.trim()} : {id}; save(); shut(); render(); }, swdel(v){ delete S.ov[v]; save(); shut(); render(); },
+ add(){ pick = 'padel'; addDlg(); }, pick(v){ pick = v; $('aM').value = TYPES[v][2]; $('dlg').querySelectorAll('.pk button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); },
+ addok(){ const m = Math.round(+$('aM').value), d = $('aD').value; if (!(m > 0 && m <= 1000) || !d || d > today()) return toast('Bitte Minuten und Tag prüfen'); addLog(pick, m, d); shut(); render(); toast(`${TYPES[pick][0]} eingetragen`); },
+ dellog(v){ S.log = S.log.filter(x => x.id !== v); save(); render(); }, delown(v){ S.own = S.own.filter(x => x.own !== v); save(); render(); },
+ own(){ dlg(`<h2 style="margin-top:0">Termin eintragen</h2><label>Titel<input id="oT" maxlength="80"></label><label>Tag<input id="oD" type="date" value="${plus(today(), 1)}"></label><div class="g2"><label>Von<input id="oS" type="time" value="09:00"></label><label>Bis<input id="oE" type="time" value="10:00"></label></div><label>Ort<input id="oL" placeholder="z. B. Rosenheim"></label><div class="rowb"><button class="btn" data-a="ownok">Eintragen</button><button class="btn q" data-a="shut">Abbrechen</button></div>`); },
+ ownok(){ const t = $('oT').value.trim(), d = $('oD').value, s = $('oS').value, e = $('oE').value; if (!t || !d || !s || !e || mi(e) <= mi(s)) return toast('Bitte Titel, Tag und Uhrzeit prüfen'); S.own.push({own:'o' + Date.now(), d, s:mi(s), e:mi(e), title:t, loc:$('oL').value.trim()}); save(); shut(); render(); toast(clash(d).length ? 'Achtung: kollidiert mit der Fitnessgruppe' : 'Termin eingetragen'); },
+ fix(){ tab = 'mehr'; render('top'); $('d-set').open = true; },
+ cal(){ tab = 'mehr'; render('top'); $('d-cal').open = true; },
+ async clip(){ let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) { toast('Zugriff nicht möglich, bitte Text einfügen'); return ACT.cal(); } if (takeCal(t)) { tab = 'woche'; render('top'); } }, calpaste(){ if (takeCal($('calTxt').value)) { tab = 'woche'; render('top'); } },
+ ics(v){ shareIcs(JSON.parse(v)); }, push, copypush(){ copy($('pushOut').dataset.c); },
+ kg(){ const k = parseFloat($('kg').value.replace(',', '.')); if (!(k > 30 && k < 300)) return toast('Bitte Gewicht in kg eingeben'); S.we = S.we.filter(x => x.d !== today()); S.we.push({d:today(), kg:k}); save(); render(); }, kgdel(){ S.we.sort((a, b) => a.d < b.d ? -1 : 1).pop(); save(); render(); },
+ bak(){ const {fc, vapid, ...r} = S; copy(JSON.stringify(r)); }, restore(){ try { const j = JSON.parse($('bakTxt').value); if (!Array.isArray(j.log) || !j.set) throw 0; S = {...structuredClone(DEF), ...j, set:{...DEF.set, ...j.set}, vapid:S.vapid, fc:S.fc}; save(); render('top'); toast('Sicherung eingespielt'); } catch (e) { toast('Das ist keine gültige Sicherung'); } }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) ACT[b.dataset.a](b.dataset.v); });
+$('dlg').addEventListener('cancel', e => { if (R) { e.preventDefault(); ACT.tres(); } });
+document.addEventListener('change', e => { const k = e.target.dataset.s; if (!k) return; const v = e.target; if (k === 'week') { const n = Math.round(+v.value); if (!(n >= 1 && n <= 24)) return toast('Bitte 1 bis 24 eingeben'); S.start = plus(mon(today()), -7 * (n - 1)); save(); return toast('Du bist in Woche ' + n); } if (v.type === 'checkbox') S.set[k] = v.checked; else if (v.type === 'number') { const n = Math.round(+v.value); if (!(n >= 0) || v.value === '' || (k === 'goal' && n < 30) || (k === 'glen' && n < 10)) { v.value = S.set[k]; return toast('Wert nicht möglich'); } S.set[k] = n; } else { if (!v.value.trim() && k === 'time') { v.value = S.set[k]; return; } S.set[k] = v.value; } save(); toast('Gespeichert'); });
+render(); loadSnow();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
