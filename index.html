@@ -91,19 +91,22 @@ dialog::backdrop{background:rgba(16,11,46,.55)}
 #tm[hidden]{display:none}
 #tm .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700}
 #tm .x{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.45);color:inherit;font-size:22px;font-weight:800}
-#tm .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0}
-#tm .dial{position:relative;width:min(84vw,46dvh);aspect-ratio:1}
+#tm .mid{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#tm .dial{position:relative;width:min(78vw,34dvh);aspect-ratio:1}
 #tm .dial>svg{position:absolute;inset:0;width:100%;height:100%}
 #tm .dial .in{position:absolute;inset:21%;display:grid;place-items:center;align-content:center}
-#tm .sec{font-size:min(25vw,13.5dvh);line-height:.95;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-#tm .fw{height:16dvh;width:72vw;max-width:360px;margin-top:8px}#tm .fw .fig{height:100%}
-#tm h2{font-size:27px;margin:6px 0 4px}#tm .hint{max-width:36ch;font-size:16px;line-height:1.35}
+#tm .sec{font-size:min(22vw,10dvh);line-height:.95;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#tm .fw{height:13dvh;width:72vw;max-width:360px;margin-top:8px}#tm .fw .fig{height:100%}
+#tm h2{font-size:25px;line-height:1.12;margin:5px 0 4px}#tm .hint{max-width:36ch;font-size:16px;line-height:1.35}
 #tm .ct{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:12px}
 #tm .ct button{width:58px;height:58px;border-radius:50%;border:0;background:rgba(255,255,255,.45);display:grid;place-items:center;color:inherit}
 #tm .ct .pl{width:82px;height:82px;background:#1b1340;color:#fff}
 #tm .ct svg{width:28px;height:28px;fill:currentColor}
 #tm .pr{display:flex;gap:3px;margin-top:14px}#tm .pr i{flex:1;height:6px;border-radius:3px;background:rgba(27,19,64,.2)}#tm .pr i.d{background:#1b1340}
 #tm .nx{text-align:center;font-weight:700;margin-top:10px;min-height:1.4em}
+@media(max-height:700px) and (orientation:portrait){#tm .dial{width:32dvh}#tm .sec{font-size:9.5dvh}#tm .fw{height:10dvh}#tm h2{font-size:22px}#tm .hint{font-size:15px;line-height:1.28}#tm .ct .pl{width:68px;height:68px}#tm .ct button{width:52px;height:52px}#tm .ct,#tm .pr{margin-top:8px}#tm .nx{margin-top:4px}}
+@media(min-width:700px){#tm .dial{width:42dvh}#tm .sec{font-size:12.5dvh}#tm .fw{height:16dvh}#tm .hint{font-size:21px;max-width:34ch}#tm h2{font-size:36px}#tm .nx,#tm .hd{font-size:20px}}
+@media(min-width:900px) and (orientation:landscape){#tm .mid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:4vw;justify-items:center;align-items:center}#tm .dial{grid-row:1/5;width:min(42vw,62dvh)}#tm .sec{font-size:min(13vw,19dvh)}#tm .fw{grid-column:2;width:36vw;height:19dvh;align-self:end}#tm .mid h2,#tm .hint{grid-column:2}#tm .hint{align-self:start;font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -267,7 +270,7 @@ const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(
 const TYPES = {kraft:['Training','#ff2d78',18],gruppe:['Fitnessgruppe','#ff8a00',60],padel:['Padel','#9bd800',60],tennis:['Tennis','#ffc800',90],ski:['Skifahren','#16b9ff',180],tour:['Skitour','#6d4bff',180],bike:['Mountainbike','#00c281',120],sonst:['Anderes','#c653ff',30]};
 const col = t => (TYPES[t] || TYPES.sonst)[1], dot = t => `<span class="dot" style="background:${t === 'cal' ? 'var(--mute)' : col(t)}"></span>`;
 /* ---------- Daten ---------- */
-const KEY = 'msl-1', DEF = {start:null, log:[], cal:[], calAt:null, own:[], ov:{}, we:[], set:{goal:240, time:'06:45', sound:true, voice:true, core:false, places:'', gn:[], buf:30, g2:'', g4:'', glen:60}, vapid:null, fc:null};
+const KEY = 'msl-1', DEF = {start:null, log:[], cal:[], calAt:null, own:[], ov:{}, we:[], set:{goal:240, time:'06:45', sound:true, voice:true, core:false, only:false, places:'', gn:[], buf:30, g2:'', g4:'', glen:60}, vapid:null, fc:null};
 let S = structuredClone(DEF);
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) S = {...S, ...j, set:{...DEF.set, ...j.set}}; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Speichern nicht möglich'); } };
@@ -309,7 +312,7 @@ function padel(d){ const pl = S.set.places.split(',').map(x => x.trim()).filter(
   return null; }
 /* ---------- Schnee ---------- */
 let SN = null, fcErr = '';
-async function loadSnow(force){ if (!force && S.fc && Date.now() - S.fc.at < 2 * 36e5 && SN) return;
+async function loadSnow(force){ if (S.set.only) return; if (!force && S.fc && Date.now() - S.fc.at < 2 * 36e5 && SN) return;
   try { SN = SN || await import('./schnee.js'); S.fc = await SN.forecast(); fcErr = ''; save(); } catch (e) { fcErr = 'Wetterdaten sind gerade nicht erreichbar.'; }
   if (tab !== 'mehr' && !$('dlg').open) render(); }
 const fday = (a, d) => a.days.find(x => x.d === d), bestOf = (d, k) => S.fc && SN ? SN.best(S.fc, d, k) : null, homeW = d => S.fc && S.fc.home.find(x => x.d === d);
@@ -323,7 +326,7 @@ function weekend(d){ const h = homeW(d); if (!h || !SN) return null; const s = b
   c.push([50, 'tennis', 'Tennis mit deinem Freund, die Berge lohnen sich an diesem Tag weniger']); return c.sort((a, b) => b[0] - a[0])[0]; }
 /* ---------- Auswertung ---------- */
 const logs = d => S.log.filter(x => x.d === d), wmin = m => S.log.filter(x => x.d >= m && x.d <= plus(m, 6)).reduce((a, x) => a + x.min, 0);
-const planned = d => { const o = []; if (wd(d) < 6) o.push(['kraft', mins(prog(d))]); if (group(d)) o.push(['gruppe', S.set.glen]); if (wd(d) > 5) o.push(['ski', 90]); return o; };
+const planned = d => { const o = []; if (S.set.only) return wd(d) < 6 ? [['kraft', mins(prog(d))]] : o; if (wd(d) < 6) o.push(['kraft', mins(prog(d))]); if (group(d)) o.push(['gruppe', S.set.glen]); if (wd(d) > 5) o.push(['ski', 90]); return o; };
 const doneT = d => logs(d).some(x => x.type === 'kraft');
 /* Die Schnecke: eine Umdrehung = eine Woche, außen die aktuelle */
 function spiral(){ const T = today(), M = mon(T), N = 5, r0 = 72, pit = 19.5, C = 190, gap = .045, P = (a, r) => [C + Math.cos(a) * r, C + Math.sin(a) * r];
@@ -358,6 +361,7 @@ heute(){ const T = today(), P = prog(T), done = doneT(T); let tips = '';
   for (let n = 1, c = 0; n < 5 && c < 2; n++) { const x = skiTip(plus(T, n)); if (x) { sug += tip('ski', x.t, x.b, icsBtn({t:'Skifahren', d:x.d, s:510, e:840, l:''})); c++; } }
   if (wd(T) > 5) { const w = weekend(T); if (w) sug = tip(w[1], 'Vorschlag für heute', w[2]) + sug; }
   const go = P ? `<button class="go ${done ? 'done' : P.day.soft ? 'soft' : ''}" data-a="start" data-v="${T}"><span><h2>${done ? 'Training geschafft' : P.day.n}</h2><p>${done ? 'Noch eine Runde geht immer.' : (P.book ? `Zyklus ${P.cyc + 1}, Woche ${P.wk + 1}` : esc(P.day.u)) + `, ${mins(P)} Minuten`}</p><span class="cta">${done ? 'Nochmal starten' : 'Training starten'}</span></span>${figSVG(P.main[P.main[0].own ? 2 : 0].own ? 'bruecke' : P.main[P.main[0].own ? 2 : 0].id)}</button>` : `<div class="go soft" style="display:block;padding-right:20px"><h2>Wochenende</h2><p>Kein festes Training. Raus in die Berge oder auf den Platz.</p></div>`;
+  if (S.set.only) return `<p class="brand">mysportslife</p><h1>${long(T)}</h1>${spiral()}${go}<div class="rowb"><button class="btn q" data-a="tab" data-v="training">Übungen ansehen</button><button class="btn q" data-a="free">Freier Timer</button></div>`;
   return `<p class="brand">mysportslife</p><h1>${long(T)}</h1>${tips}${spiral()}${go}
   <div class="rowb"><button class="btn q" data-a="add">Aktivität eintragen</button><button class="btn q" data-a="free">Freier Timer</button></div>
   <h2>Heute im Plan</h2>${evHTML(T) || '<p class="mu">Keine Termine.</p>'}
@@ -390,11 +394,11 @@ berge(){ if (!S.fc || !SN) return `<h1>Berge</h1><p class="mu">${fcErr || 'Wette
 mehr(){ const s = S.set, w = [...S.we].sort((a, b) => a.d < b.d ? -1 : 1), M = mon(today());
   let wg = ''; if (w.length > 1) { const v = w.map(x => x.kg), lo = Math.min(...v) - .5, hi = Math.max(...v) + .5, t0 = dt(w[0].d), t1 = dt(w[w.length - 1].d), X = x => 8 + (dt(x.d) - t0) / Math.max(1, t1 - t0) * 304, Y = k => 84 - (k - lo) / (hi - lo) * 74; wg = `<svg viewBox="0 0 320 96" style="width:100%;margin-top:10px" role="img" aria-label="Gewichtsverlauf"><path d="M${w.map(x => X(x).toFixed(1) + ' ' + Y(x.kg).toFixed(1)).join('L')}" fill="none" stroke="#ff2d78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${w.map(x => `<circle cx="${X(x)}" cy="${Y(x.kg)}" r="4.5" fill="#ff2d78"/>`).join('')}</svg><p class="mu sm">${w[0].kg.toLocaleString('de-DE')} kg am ${fD(w[0].d, {day:'numeric', month:'numeric'})}, zuletzt ${w[w.length - 1].kg.toLocaleString('de-DE')} kg</p>`; }
   return `<h1>Mehr</h1>
-  <details id="d-cal"><summary>Kalender übernehmen</summary><div><p>Easy Calendar zeigt die Termine des iPhone-Kalenders. Ein Kurzbefehl liest sie aus und legt sie in die Zwischenablage. Die Termine bleiben auf deinem iPhone.</p>
+  <details id="d-cal"${s.only ? ' hidden' : ''}><summary>Kalender übernehmen</summary><div><p>Easy Calendar zeigt die Termine des iPhone-Kalenders. Ein Kurzbefehl liest sie aus und legt sie in die Zwischenablage. Die Termine bleiben auf deinem iPhone.</p>
   <h3 style="margin-top:14px">Einmal einrichten in der App „Kurzbefehle“</h3><ol><li>Neuen Kurzbefehl anlegen, Name „Sportkalender“.</li><li>Aktion <b>Kalenderereignisse suchen</b> hinzufügen. Filter: Startdatum liegt in den nächsten 14 Tagen. Limit aus.</li><li>Aktion <b>Mit jedem wiederholen</b> hinzufügen.</li><li>In die Schleife die Aktion <b>Text</b> setzen und aus Variablen diese Zeile bauen, jeweils auf „Wiederholungsobjekt“ tippen und das Feld wählen:<br><b>Startdatum | Enddatum | Titel | Ort</b><br>Bei Start- und Enddatum als Datumsformat „ISO 8601“ mit Uhrzeit wählen.</li><li>Nach der Schleife <b>Text kombinieren</b> (Wiederholungsergebnisse, neue Zeilen) und <b>In Zwischenablage kopieren</b>.</li></ol>
   <p>Danach: Kurzbefehl antippen, App öffnen, hier übernehmen.</p><div class="rowb"><button class="btn" data-a="clip">Aus Zwischenablage übernehmen</button></div><label>Oder Termine hier einfügen<textarea id="calTxt" placeholder="2027-01-05T09:00 | 2027-01-05T10:30 | Baustelle | Rosenheim"></textarea></label><div class="rowb"><button class="btn q" data-a="calpaste">Eingefügte Termine übernehmen</button></div></div></details>
-  <details id="d-push"><summary>Mitteilungen</summary><div><p>Trage zuerst unter Einstellungen die Zeiten der Fitnessgruppe ein. Dann kommen: morgens das Training, am Dienstag und Donnerstag die Fitnessgruppe, zwei bis drei Tage vorher gute Skitage.</p><div class="rowb"><button class="btn" data-a="push">${S.vapid ? 'Code anzeigen' : 'Mitteilungen aktivieren'}</button></div><div id="pushOut"></div></div></details>
-  <details id="d-set"><summary>Einstellungen</summary><div><div class="g2"><label>Wochenziel in Minuten<input type="number" inputmode="numeric" data-s="goal" value="${s.goal}" min="30" max="1500"></label><label>Training um<input type="time" data-s="time" value="${s.time}"></label></div>
+  <details id="d-push"${s.only ? ' hidden' : ''}><summary>Mitteilungen</summary><div><p>Trage zuerst unter Einstellungen die Zeiten der Fitnessgruppe ein. Dann kommen: morgens das Training, am Dienstag und Donnerstag die Fitnessgruppe, zwei bis drei Tage vorher gute Skitage.</p><div class="rowb"><button class="btn" data-a="push">${S.vapid ? 'Code anzeigen' : 'Mitteilungen aktivieren'}</button></div><div id="pushOut"></div></div></details>
+  <details id="d-set"><summary>Einstellungen</summary><div><label class="ck"><input type="checkbox" data-s="only" ${s.only ? 'checked' : ''}>Nur Training auf diesem Gerät</label><p class="mu sm">Blendet Kalender, Woche und Berge aus, zum Beispiel auf dem iPad.</p><div class="g2"><label>Wochenziel in Minuten<input type="number" inputmode="numeric" data-s="goal" value="${s.goal}" min="30" max="1500"></label><label>Training um<input type="time" data-s="time" value="${s.time}"></label></div>
   <div class="g2"><label>Gruppe Dienstag<input type="time" data-s="g2" value="${s.g2}"></label><label>Gruppe Donnerstag<input type="time" data-s="g4" value="${s.g4}"></label></div>
   <div class="g2"><label>Dauer der Gruppe (min)<input type="number" inputmode="numeric" data-s="glen" value="${s.glen}"></label><label>Vorlauf davor (min)<input type="number" inputmode="numeric" data-s="buf" value="${s.buf}"></label></div>
   <label>Aktuelle Programmwoche (1 bis 24)<input type="number" inputmode="numeric" data-s="week" value="${Math.floor(diff(S.start, M) / 7) % 24 + 1}" min="1" max="24"></label>
@@ -406,7 +410,7 @@ mehr(){ const s = S.set, w = [...S.we].sort((a, b) => a.d < b.d ? -1 : 1), M = m
   <p class="mu sm" style="margin-top:22px">Bei Schmerzen Übung abbrechen. Nach längerer Pause oder bei Vorerkrankungen, besonders an Rücken oder Herz, das Programm vorher ärztlich abklären.</p>`; }
 };
 function render(keep){ const op = [...document.querySelectorAll('details[open]')].map(x => x.id); $('app').innerHTML = V[tab](); op.forEach(i => $(i) && ($(i).open = true));
-  $('tabs').innerHTML = Object.entries(TABS).map(([k, [n, p]]) => `<button data-a="tab" data-v="${k}" ${k === tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${n}</button>`).join(''); if (keep === 'top') scrollTo(0, 0); }
+  $('tabs').innerHTML = Object.entries(TABS).filter(([k]) => !S.set.only || (k !== 'woche' && k !== 'berge')).map(([k, [n, p]]) => `<button data-a="tab" data-v="${k}" ${k === tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${n}</button>`).join(''); if (keep === 'top') scrollTo(0, 0); }
 let tT; function toast(t){ $('toast').textContent = t; clearTimeout(tT); tT = setTimeout(() => $('toast').textContent = '', 3200); }
 const dlg = h => { $('dlg').innerHTML = h; if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; }, shut = () => $('dlg').close();
 /* ---------- Kalendertext lesen ---------- */
@@ -496,7 +500,7 @@ const ACT = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) ACT[b.dataset.a](b.dataset.v); });
 $('dlg').addEventListener('cancel', e => { if (R) { e.preventDefault(); ACT.tres(); } });
-document.addEventListener('change', e => { const k = e.target.dataset.s; if (!k) return; const v = e.target; if (k === 'week') { const n = Math.round(+v.value); if (!(n >= 1 && n <= 24)) return toast('Bitte 1 bis 24 eingeben'); S.start = plus(mon(today()), -7 * (n - 1)); save(); return toast('Du bist in Woche ' + n); } if (v.type === 'checkbox') S.set[k] = v.checked; else if (v.type === 'number') { const n = Math.round(+v.value); if (!(n >= 0) || v.value === '' || (k === 'goal' && n < 30) || (k === 'glen' && n < 10)) { v.value = S.set[k]; return toast('Wert nicht möglich'); } S.set[k] = n; } else { if (!v.value.trim() && k === 'time') { v.value = S.set[k]; return; } S.set[k] = v.value; } save(); toast('Gespeichert'); });
+document.addEventListener('change', e => { const k = e.target.dataset.s; if (!k) return; const v = e.target; if (k === 'week') { const n = Math.round(+v.value); if (!(n >= 1 && n <= 24)) return toast('Bitte 1 bis 24 eingeben'); S.start = plus(mon(today()), -7 * (n - 1)); save(); return toast('Du bist in Woche ' + n); } if (v.type === 'checkbox') S.set[k] = v.checked; else if (v.type === 'number') { const n = Math.round(+v.value); if (!(n >= 0) || v.value === '' || (k === 'goal' && n < 30) || (k === 'glen' && n < 10)) { v.value = S.set[k]; return toast('Wert nicht möglich'); } S.set[k] = n; } else { if (!v.value.trim() && k === 'time') { v.value = S.set[k]; return; } S.set[k] = v.value; } save(); if (k === 'only') { render(); if (!S.set.only) loadSnow(); } toast('Gespeichert'); });
 render(); loadSnow();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
