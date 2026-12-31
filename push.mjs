@@ -6,13 +6,13 @@ const URL_ = 'https://steinski365.github.io/mysportslife/', TZ = 'Europe/Berlin'
 const now = process.env.FAKE_NOW ? new Date(process.env.FAKE_NOW) : new Date();
 const key = d => new Intl.DateTimeFormat('en-CA', {timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
 const today = key(now), hour = +new Intl.DateTimeFormat('en-GB', {timeZone:TZ, hour:'2-digit', hourCycle:'h23'}).format(now), wd = new Date(today + 'T12:00Z').getUTCDay();
-const PLAN = {1:'Fit in neun Minuten', 2:'Mobilität und Rücken', 3:'Fit in neun Minuten', 4:'Mobilität und Haltung', 5:'Fit in neun Minuten'}, CODE = (() => { try { return JSON.parse((process.env.MSL_PUSH || '').trim()); } catch { return null; } })(), GROUP = CODE && CODE.g || {};
+const PLAN = {1:1, 2:1, 3:1, 4:1, 5:1}, CODE = (() => { try { return JSON.parse((process.env.MSL_PUSH || '').trim()); } catch { return null; } })(), GROUP = CODE && CODE.g || {};
 const P = 'push-state.json', state = fs.existsSync(P) ? JSON.parse(fs.readFileSync(P, 'utf8')) : {sent:{}};
 const msgs = [], add = (id, title, body) => { if (!state.sent[id]) msgs.push({id, title, body}); };
 
 if (TEST) msgs.push({id:'test-' + Date.now(), title:'Test: mysportslife', body:'Mitteilungen funktionieren.'});
 else {
-  if (hour < 12 && PLAN[wd]) add('t|' + today, 'Dein Training heute', PLAN[wd] + ', etwa ' + (GROUP[wd] ? 18 : 16) + ' Minuten' + (GROUP[wd] ? `. Um ${GROUP[wd]} Uhr Fitnessgruppe.` : '.'));
+  if (hour < 12 && PLAN[wd]) add('t|' + today, 'Dein Training heute', 'Etwa 17 Minuten. Die Übungen stehen in der App.' + (GROUP[wd] ? ` Um ${GROUP[wd]} Uhr Fitnessgruppe.` : ''));
   if (hour >= 12 && GROUP[wd]) add('g|' + today, `Heute ${GROUP[wd]} Uhr Fitnessgruppe`, 'Termin freihalten und Tasche packen.');
   try {
     const fc = await forecast();
