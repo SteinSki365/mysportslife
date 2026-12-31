@@ -267,7 +267,7 @@ const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(
 const TYPES = {kraft:['Training','#ff2d78',18],gruppe:['Fitnessgruppe','#ff8a00',60],padel:['Padel','#9bd800',60],tennis:['Tennis','#ffc800',90],ski:['Skifahren','#16b9ff',180],tour:['Skitour','#6d4bff',180],bike:['Mountainbike','#00c281',120],sonst:['Anderes','#c653ff',30]};
 const col = t => (TYPES[t] || TYPES.sonst)[1], dot = t => `<span class="dot" style="background:${t === 'cal' ? 'var(--mute)' : col(t)}"></span>`;
 /* ---------- Daten ---------- */
-const KEY = 'msl-1', DEF = {start:null, log:[], cal:[], calAt:null, own:[], ov:{}, we:[], set:{goal:240, time:'06:45', sound:true, voice:true, core:false, places:'', buf:30, g2:'', g4:'', glen:60}, vapid:null, fc:null};
+const KEY = 'msl-1', DEF = {start:null, log:[], cal:[], calAt:null, own:[], ov:{}, we:[], set:{goal:240, time:'06:45', sound:true, voice:true, core:false, places:'', gn:[], buf:30, g2:'', g4:'', glen:60}, vapid:null, fc:null};
 let S = structuredClone(DEF);
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) S = {...S, ...j, set:{...DEF.set, ...j.set}}; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Speichern nicht möglich'); } };
@@ -291,9 +291,10 @@ function steps(P){ const o = [], a = (ph, x, w, r, len = 60) => o.push({ph, x, w
   P.core.forEach(x => a('Core', x, P.work)); P.cool.forEach(x => { const l = P.book ? x.len || 120 : 60; a('Ausklang', x, l, '', l); }); return o; }
 const secs = st => st.reduce((a, x) => a + x.len, 0), mins = P => Math.round(secs(steps(P)) / 60);
 /* ---------- Kalender ---------- */
-const isGroup = e => /fitness/i.test(e.title + ' ' + (e.loc || '')) && [2, 4].includes(wd(e.d)) && Math.abs(e.s - mi(S.set['g' + wd(e.d)])) <= 60;
+const norm = t => String(t).trim().toLowerCase();
+const isGroup = e => !e.all && (S.set.gn.includes(norm(e.title)) || /fitness/i.test(e.title + ' ' + (e.loc || ''))) && [2, 4].includes(wd(e.d)) && Math.abs(e.s - mi(S.set['g' + wd(e.d)])) <= 60;
 const evs = d => [...S.cal, ...S.own].filter(e => e.d === d).sort((a, b) => a.s - b.s);
-const group = d => { const k = wd(d); if (!S.set['g' + k]) return null; const s = mi(S.set['g' + k]); return {s, e:s + S.set.glen}; };
+const group = d => { const k = wd(d); if (!S.set['g' + k]) return null; const x = evs(d).find(isGroup); if (x) return {s:x.s, e:x.e}; const s = mi(S.set['g' + k]); return {s, e:s + S.set.glen}; };
 function clash(d){ const g = group(d); if (!g) return []; return evs(d).filter(e => !e.all && !isGroup(e) && e.s < g.e && e.e > g.s - S.set.buf); }
 function busy(d){ const o = evs(d).filter(e => !e.all).map(e => [e.s, e.e]), g = group(d); if (g) o.push([g.s - S.set.buf, g.e]); return o; }
 const free = (d, a, b) => !busy(d).some(([s, e]) => s < b && e > a);
@@ -341,7 +342,7 @@ function spiral(){ const T = today(), M = mon(T), N = 5, r0 = 72, pit = 19.5, C 
 /* ---------- Ansichten ---------- */
 let tab = 'heute', selD = null, selS = null;
 const TABS = {heute:['Heute','<path d="M12 12a1.5 1.5 0 1 0-1.5-1.5C10.500 13 12.500 14.500 14.500 14 17 13.300 17.500 10 16 7.800 13.800 4.800 9.500 5 7 7.500 3.800 11 5 16.500 9 18.800c3.500 2 7.500 1 10-1.500"/>'],training:['Training','<path d="M4 9v6M7.500 6.500v11M16.500 6.500v11M20 9v6M7.500 12h9"/>'],woche:['Woche','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>'],berge:['Berge','<path d="M3 19 9.500 7l4 7 2.500-4L21 19zM7.700 10.500l2 1.500 1.700-1.500"/>'],mehr:['Mehr','<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>']};
-const clashHTML = d => { const c = clash(d), g = group(d); return c.length ? `<div class="warn">${wdl(d)}: „${esc(c[0].title)}“ (${hm(c[0].s)} bis ${hm(c[0].e)}) kollidiert mit der Fitnessgruppe um ${hm(g.s)} Uhr. Bitte verschieben. ${S.set.buf} min Vorlauf sind eingerechnet.</div>` : ''; };
+const clashHTML = d => { const c = clash(d), g = group(d); return c.length ? `<div class="warn">${wdl(d)}: „${esc(c[0].title)}“ (${hm(c[0].s)} bis ${hm(c[0].e)}) kollidiert mit der Fitnessgruppe um ${hm(g.s)} Uhr. Bitte verschieben. ${S.set.buf} min Vorlauf sind eingerechnet.<div class="rowb"><button class="btn q s" data-a="same" data-v="${esc(c[0].title)}">Das ist die Gruppe selbst</button></div></div>` : ''; };
 function evHTML(d){ let o = []; const g = group(d), tr = trainAt(d);
   if (wd(d) < 6) o.push([doneT(d) ? 0 : tr ?? 1439, `<div class="ev">${dot('kraft')}<div class="tm">${doneT(d) ? 'fertig' : tr == null ? 'offen' : hm(tr)}</div><div class="gr1">Training: ${prog(d).day.n}, ${mins(prog(d))} min${!doneT(d) && tr != null && tr !== mi(S.set.time) && !(d === today() && nowM() > mi(S.set.time)) ? '<span class="mu"> (verlegt, weil belegt)</span>' : ''}</div></div>`]);
   if (g) o.push([g.s, `<div class="ev">${dot('gruppe')}<div class="tm">${hm(g.s)}</div><div class="gr1"><b>Fitnessgruppe</b></div></div>`]);
@@ -485,6 +486,7 @@ const ACT = {
  dellog(v){ S.log = S.log.filter(x => x.id !== v); save(); render(); }, delown(v){ S.own = S.own.filter(x => x.own !== v); save(); render(); },
  own(){ dlg(`<h2 style="margin-top:0">Termin eintragen</h2><label>Titel<input id="oT" maxlength="80"></label><label>Tag<input id="oD" type="date" value="${plus(today(), 1)}"></label><div class="g2"><label>Von<input id="oS" type="time" value="09:00"></label><label>Bis<input id="oE" type="time" value="10:00"></label></div><label>Ort<input id="oL" placeholder="z. B. Rosenheim"></label><div class="rowb"><button class="btn" data-a="ownok">Eintragen</button><button class="btn q" data-a="shut">Abbrechen</button></div>`); },
  ownok(){ const t = $('oT').value.trim(), d = $('oD').value, s = $('oS').value, e = $('oE').value; if (!t || !d || !s || !e || mi(e) <= mi(s)) return toast('Bitte Titel, Tag und Uhrzeit prüfen'); S.own.push({own:'o' + Date.now(), d, s:mi(s), e:mi(e), title:t, loc:$('oL').value.trim()}); save(); shut(); render(); toast(clash(d).length ? 'Achtung: kollidiert mit der Fitnessgruppe' : 'Termin eingetragen'); },
+ same(v){ if (!S.set.gn.includes(norm(v))) S.set.gn.push(norm(v)); save(); render(); toast('Gemerkt: Das ist deine Fitnessgruppe'); },
  fix(){ tab = 'mehr'; render('top'); $('d-set').open = true; },
  cal(){ tab = 'mehr'; render('top'); $('d-cal').open = true; },
  async clip(){ let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) { toast('Zugriff nicht möglich, bitte Text einfügen'); return ACT.cal(); } if (takeCal(t)) { tab = 'woche'; render('top'); } }, calpaste(){ if (takeCal($('calTxt').value)) { tab = 'woche'; render('top'); } },
